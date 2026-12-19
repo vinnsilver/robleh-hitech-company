@@ -1,0 +1,16 @@
+# Local IDE files
+.qodo/
+.idea/
+assets/.idea/
+
+# Local screenshots and test files
+ringlight-test.png
+site-fixed-verification.png
+site-fixed.png
+site.png
+
+# Environment and secret files
+.env
+.env.*
+*.pem
+*.key

@@ -121,7 +121,6 @@ function renderProductCards(list){
   fragment.append(template.content);
   $("#productGrid").replaceChildren(fragment);
  }
-function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
 function renderCategories(){
  const names=["All","Speakers","Headphones","Phones","Charger","Cables","Smartwatches","Earbuds","Adapters","Memory","Ringlight & Selfie Ringlight","Protecters & Cases","Gadgets"];
  const icons={All:"▦",Speakers:"▣",Headphones:"◉",Phones:"▯",Charger:"ϟ",Cables:"⌁",Smartwatches:"◷",Earbuds:"◌",Adapters:"⊕",Memory:"▤","Ringlight & Selfie Ringlight":"☀","Protecters & Cases":"◇",Gadgets:"⌘"};
