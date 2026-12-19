@@ -394,4 +394,6 @@ $("#productModal")?.addEventListener("click",e=>{
  const grid=$("#productDetailContent .similar-grid");
  if(grid)grid.scrollBy({left:(prev?-1:1)*Math.min(240,grid.clientWidth*.8),behavior:"smooth"});
 });
+$("#termsBtn")?.addEventListener("click",()=>showModal("termsModal"));
+$("#footerTerms")?.addEventListener("click",e=>{e.preventDefault();showModal("termsModal")});
 
