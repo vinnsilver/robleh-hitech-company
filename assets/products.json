@@ -1,0 +1,1263 @@
+﻿[
+
+    {
+        "id":  7,
+        "name":  "Phone Protective Case",
+        "category":  "Protecters\u0026cases",
+        "price":  50,
+        "old":  0,
+        "tag":  "",
+        "image":  "https://images.unsplash.com/photo-1601593346740-925612772716?auto=format\u0026fit=crop\u0026w=700\u0026q=80",
+        "description": "This phone protective case is designed to safeguard your device from scratches, drops, and everyday wear and tear. Made from durable materials, it provides a snug fit while maintaining access to all buttons and ports. The sleek design adds minimal bulk, making it easy to carry in your pocket or bag."
+    },
+    {
+        "id":  8,
+        "name":  "Power Bank 10000mAh",
+        "category":  "Charger",
+        "price":  1650,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/Oraimo Traveler Link 20 Power Bank OPB-P5201.jpg",
+        "description": "The Oraimo Traveler Link 20 Power Bank OPB-P5201 is a high-capacity portable charger with a 10000mAh battery. It features dual USB output ports, allowing you to charge two devices simultaneously. The sleek and compact design makes it easy to carry, while the LED indicators show the remaining battery level. Ideal for travel and on-the-go charging."
+    },
+    {
+        "id":  28,
+        "name":  "SanDisk Ultra 512GB Memory Card",
+        "category":  "Memory",
+        "price":  1800,
+        "old":  0,
+        "tag":  "512GB",
+        "image":  "assets/images/product/0t.jfif",
+        "description": "The SanDisk Ultra 512GB Memory Card is a high-capacity storage solution for your devices. With fast read and write speeds, it allows for quick file transfers and smooth performance. Ideal for storing photos, videos, music, and apps, this memory card is compatible with a wide range of devices including smartphones, tablets, and cameras."
+    },
+    {
+        "id":  44,
+        "name":  "C TO C",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1 (1).jpg",
+        "description": "The C TO C cable is a versatile charging and data transfer solution for devices with USB-C ports. It supports fast charging and high-speed data transfer, making it ideal for smartphones, tablets, laptops, and other compatible devices. The durable construction ensures long-lasting performance, while the compact design makes it easy to carry in your bag or pocket."
+    },
+    {
+        "id":  113,
+        "name":  "Apple AirPods 4",
+        "category":  "Earbuds",
+        "price":  1300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1 (19).jpg",
+        "description": "Apple AirPods 4 are the latest wireless earbuds from Apple, offering superior sound quality and seamless connectivity. With advanced features like active noise cancellation, spatial audio, and a customizable fit, they provide an immersive listening experience. The AirPods 4 also come with a wireless charging case for convenient on-the-go charging."
+    },
+    {
+        "id":  45,
+        "name":  "Earphone direct iphone",
+        "category":  "Earbuds",
+        "price":  700,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1 (28).jpg",
+        "description": "The Earphone Direct for iPhone is a high-quality audio accessory designed for Apple devices. It features a direct connection to the iPhone's Lightning port, providing clear and crisp sound for music, calls, and videos. The ergonomic design ensures a comfortable fit, while the built-in microphone allows for hands-free calling and voice commands."
+    },
+    {
+        "id":  46,
+        "name":  "10-inch Ring light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  799,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1 (3).jpg",
+        "description": "The 10-inch Ring light is a versatile lighting solution for photography and videography. It provides even, shadowless illumination for your subjects, making it ideal for both indoor and outdoor use. The adjustable brightness and color temperature allow you to create the perfect lighting setup for any occasion."
+    },
+    {
+        "id":  48,
+        "name":  "Stand",
+        "category":  "Protecters \u0026 Cases",
+        "price":  300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1.jpg",
+        "description": "The Stand is a practical accessory designed to hold your devices securely in place. It features a sturdy base and adjustable angles, allowing you to position your smartphone, tablet, or other devices for optimal viewing. The compact design makes it easy to carry and store, while the non-slip surface ensures stability during use."
+    },
+    {
+        "id":  49,
+        "name":  "Nokia105",
+        "category":  "Phones",
+        "price":  850,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/105.png",
+        "description": "The Nokia 105 is a reliable feature phone designed for basic communication needs. It offers long battery life, a durable build, and a simple user interface. With its compact design and essential features, the Nokia 105 is perfect for those who prefer a straightforward mobile experience without the complexities of a smartphone."
+    },
+    {
+        "id":  50,
+        "name":  "Nokia 106",
+        "category":  "Phones",
+        "price":  850,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/106 (1).jpg",
+        "description": "The Nokia 106 is a classic feature phone that combines simplicity with essential functionality. It features a long-lasting battery, a durable design, and a user-friendly interface. Ideal for making calls and sending texts, the Nokia 106 is perfect for those who value reliability and ease of use in a mobile device."
+    },
+    {
+        "id":  51,
+        "name":  "NOKIA 6300",
+        "category":  "Phones",
+        "price":  1450,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download.webp",
+        "description": "The Nokia 6300 is a stylish and compact feature phone that offers essential communication features. It boasts a long battery life, a sleek design, and a simple user interface. With its reliable performance and classic look, the Nokia 6300 is perfect for those who want a dependable mobile device without the complexities of a smartphone."
+    },
+    {
+        "id":  52,
+        "name":  "25wad adapter",
+        "category":  "Charger",
+        "price":  200,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/1787899390629-bnum5r.jpg",
+        "description": "The 25W Adapter is a high-speed charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  53,
+        "name":  "18inc",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  7999,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/18inc.jpg",
+        "description": "The 18-inch Ring Light is a professional lighting solution for photographers, videographers, and content creators. It provides bright, even illumination that enhances the quality of your photos and videos. The adjustable brightness and color temperature settings allow you to customize the lighting to suit different environments and subjects. Ideal for studio setups, live streaming, and makeup tutorials."
+    },
+    {
+        "id":  54,
+        "name":  "14inch",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  6000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/18inch.jpeg",
+        "description": "The 14-inch Ring Light is a versatile lighting accessory designed for photography and videography. It provides soft, even illumination that reduces shadows and enhances the appearance of your subjects. With adjustable brightness and color temperature settings, you can create the perfect lighting environment for portraits, product photography, or video content creation. Its compact design makes it easy to transport and set up in various locations."
+    },
+    {
+        "id":  55,
+        "name":  "22inch",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  8000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/22inch.jpeg",
+        "description": "The 22-inch Ring Light is a professional-grade lighting solution that provides bright and even illumination for photography, videography, and live streaming. Its large size allows for greater coverage and softer light, reducing harsh shadows and enhancing the overall quality of your visuals. The adjustable brightness and color temperature settings enable you to customize the lighting to suit different environments and subjects. Ideal for studio setups, makeup tutorials, and content creation."
+    },
+    {
+        "id":  56,
+        "name":  "25wad Full",
+        "category":  "Charger",
+        "price":  250,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/25wad full.jpg",
+        "description": "The 25W Full Charger is a high-speed charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  57,
+        "name":  "NOKIA 3310",
+        "category":  "Phones",
+        "price":  1450,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/3310.jpg",
+        "description": "The Nokia 3310 is a classic feature phone that has been reimagined for modern users. It offers a long-lasting battery, a durable design, and a simple user interface. With its iconic look and essential features, the Nokia 3310 is perfect for those who want a reliable mobile device without the complexities of a smartphone."
+    },
+    {
+        "id":  58,
+        "name":  "45w full charger",
+        "category":  "Charger",
+        "price":  300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/35wfull.jpg",
+        "description": "The 45W Full Charger is a powerful charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  59,
+        "name":  "SH-327 RGB Speaker",
+        "category":  "Speaker",
+        "price":  1500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/4.jpg",
+        "description": "The SH-327 RGB Speaker is a stylish and portable audio device that delivers high-quality sound with vibrant RGB lighting effects. It features Bluetooth connectivity for wireless streaming from your smartphone, tablet, or other compatible devices. The built-in rechargeable battery provides hours of playback, making it perfect for parties, outdoor gatherings, or personal listening. The compact design allows for easy transport and setup."
+    },
+    {
+        "id":  60,
+        "name":  "45adaper",
+        "category":  "adapter",
+        "price":  250,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/45ad.jpg",
+        "description": "The 45W Adapter is a versatile charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  61,
+        "name":  "45w full charger",
+        "category":  "Charger",
+        "price":  300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/45full.jpg",
+        "description": "The 45W Full Charger is a powerful charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  62,
+        "name":  "NOKIA 5310",
+        "category":  "Phones",
+        "price":  1500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/5330.png",
+        "description": "The Nokia 5310 is a feature phone that combines classic design with essential functionality. It offers long battery life, a durable build, and a simple user interface. With its reliable performance and iconic look, the Nokia 5310 is perfect for those who want a dependable mobile device without the complexities of a smartphone."
+    },
+    {
+        "id":  63,
+        "name":  "SPEAKER 5654 M",
+        "category":  "Speaker",
+        "price":  800,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/5654-m.webp",
+        "description": "The SPEAKER 5654 M is a compact and portable audio device that delivers clear and powerful sound. It features Bluetooth connectivity for wireless streaming from your smartphone, tablet, or other compatible devices. The built-in rechargeable battery provides hours of playback, making it perfect for parties, outdoor gatherings, or personal listening. Its sleek design allows for easy transport and setup."
+    },
+    {
+        "id":  64,
+        "name":  "NOKIA 6310",
+        "category":  "Phones",
+        "price":  1550,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/63310noki.jpg",
+        "description": "The Nokia 6310 is a classic feature phone that offers essential communication features with a long-lasting battery and durable design. It provides a simple user interface, making it easy to make calls and send texts. With its reliable performance and iconic look, the Nokia 6310 is perfect for those who want a dependable mobile device without the complexities of a smartphone."
+    },
+    {
+        "id":  65,
+        "name":  "6inch",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  800,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/6inch.jpg",
+        "description": "The 6-inch Ring Light is a compact and portable lighting solution designed for photography and videography. It provides soft, even illumination that enhances the appearance of your subjects. With adjustable brightness and color temperature settings, you can create the perfect lighting environment for portraits, product photography, or video content creation. Its small size makes it easy to transport and set up in various locations."
+    },
+    {
+        "id":  66,
+        "name":  " AirPods 2",
+        "category":  "Earbuds",
+        "price":  1100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/Apple-AirPods-4.jpg",
+        "description": "Apple AirPods 2 are wireless earbuds that offer high-quality audio and seamless connectivity with Apple devices. They feature a comfortable fit, easy setup, and access to Siri for voice commands. With improved battery life and a charging case, AirPods 2 provide a convenient and enjoyable listening experience for music, calls, and more."
+    },
+    {
+        "id":  67,
+        "name":  " AirPods pro2",
+        "category":  "Earbuds",
+        "price":  1150,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (2).webp",
+        "description": "Apple AirPods Pro 2 are wireless earbuds that offer high-quality audio and seamless connectivity with Apple devices. They feature active noise cancellation, a comfortable fit, easy setup, and access to Siri for voice commands. With improved battery life and a charging case, AirPods Pro 2 provide a convenient and enjoyable listening experience for music, calls, and more."
+    },
+    {
+        "id":  68,
+        "name":  " BUDS 4 airpods",
+        "category":  "Earbuds",
+        "price":  1300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/shopping (15).webp",
+        "description": "The BUDS 4 AirPods are wireless earbuds that offer high-quality audio and seamless connectivity with Apple devices. They feature a comfortable fit, easy setup, and access to Siri for voice commands. With improved battery life and a charging case, BUDS 4 AirPods provide a convenient and enjoyable listening experience for music, calls, and more."
+    },
+    {
+        "id":  69,
+        "name":  " BUDS 4 pro airpods",
+        "category":  "Earbuds",
+        "price":  1350,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/shopping (16).webp",
+        "description": "The BUDS 4 Pro AirPods are wireless earbuds that offer high-quality audio and seamless connectivity with Apple devices. They feature active noise cancellation, a comfortable fit, easy setup, and access to Siri for voice commands. With improved battery life and a charging case, BUDS 4 Pro AirPods provide a convenient and enjoyable listening experience for music, calls, and more."
+    },         
+    {
+        "id":70,
+        "name":"C To Iphone Cbl",
+        "category":"Cables",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image":"assets/images/product/c to iphone cbl.jpg",
+        "description": "A high-quality cable for connecting your iPhone to various devices."
+    },
+    {
+        "id":71,
+        "name":"Cable",
+        "category":"Cables",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image":"assets/images/product/cable.jpg",
+        "description": "A simple yet reliable cable for basic connectivity needs."
+    },
+    {
+        "id":72,
+        "name":"18-inch Ring Light",
+        "category":"Ringlight \u0026 Selfie Ringlight",
+        "price":7000,
+        "old":0,
+        "tag":"",
+        "image":"assets/images/product/ChatGPT Image Aug 20, 2026, 08_27_57 PM.png",
+        "description": "A bright and versatile ring light for photography and videography."
+    },
+    {
+        "id":73,
+        "name":"LED Fill Light",
+        "category":"Ringlight \u0026 Selfie Ringlight",
+        "price":500,
+        "old":0,
+        "tag":"",
+        "image":"assets/images/product/ChatGPT Image Aug 20, 2026, 09_46_01 PM.png",
+        "description": "A bright and versatile fill light for photography and videography."
+    },
+    {
+        "id":  74,
+        "name":  "C To Iphone Cbl",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/c to iphone cbl.jpg",
+        "description": "A high-quality cable for connecting your iPhone to various devices."
+    },
+    {
+        "id":  75,
+        "name":  "Cable",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/cable.jpg",
+        "description": "A simple yet reliable cable for basic connectivity needs."
+    },
+    {
+        "id":  76,
+        "name":  "18-inch Ring Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  7000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 08_27_57 PM.png",
+        "description": "A bright and versatile ring light for photography and videography."
+    },
+    {
+        "id":  77,
+        "name":  "LED Fill Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 09_46_01 PM.png",
+        "description": "A bright and versatile fill light for photography and videography."
+    },
+    {
+        "id":  78,
+        "name":  " AirPods pro2",
+        "category":  "Earbuds",
+        "price":  1200,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (2).webp",
+        "description": "A pair of high-quality wireless earbuds for immersive audio experience."
+    },
+    {
+        "id":  79,
+        "name":  "C To Iphone Cbl",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/c to iphone cbl.jpg",
+        "description": "A high-quality cable for connecting your iPhone to various devices."
+    },
+    {
+        "id":  80,
+        "name":  "Cable",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/cable.jpg",
+        "description": "A simple yet reliable cable for basic connectivity needs."
+    },
+    {
+        "id":  81,
+        "name":  "18-inch Ring Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  7000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 08_27_57 PM.png",
+        "description": "A bright and versatile ring light for photography and videography."
+    },
+    {
+        "id":  82,
+        "name":  "LED Fill Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 09_46_01 PM.png",
+        "description": "A bright and versatile fill light for photography and videography."
+    },
+    {
+        "id":  83,
+        "name":  "selfy ringlight",
+        "category":  "Ringlight&Selfie Ringlight",
+        "price":  800,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 10_05_07 PM.png",
+        "description": "A bright and versatile selfie ring light for photography and videography."
+    },
+    {
+        "id":  84,
+        "name":  "SCREEN PROTECTOR",
+        "category":  "Protecters&cases",
+        "price":  50,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 10_11_55 PM.png",
+        "description": "A protective screen protector for your device."
+    },
+    {
+        "id":  85,
+        "name":  "120 smart watch",
+        "category":  "Smartwatches",
+        "price":  3000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 20, 2026, 10_28_01 PM.png",
+        "description": "A sleek and feature-rich smartwatch for everyday use."
+    },
+    {
+        "id":  86,
+        "name":  "NOKIA 2660 ",
+        "category":  "Phones",
+        "price":  2050,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (1).webp",
+        "description": "A reliable and durable phone for everyday use."
+    },
+    {
+        "id":  87,
+        "name":  "NOKIA 150",
+        "category":  "Phones",
+        "price":  1200,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 21, 2026, 12_09_32 AM.png",
+        "description": "A reliable and durable phone for everyday use."
+    },
+    {
+        "id":  88,
+        "name":  "NOKIA 5310",
+        "category":  "Phones",
+        "price":  1450,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Aug 21, 2026, 12_11_03 AM.png",
+        "description": "A reliable and durable phone for everyday use."
+    },
+    {
+        "id":  89,
+        "name":  "65W FAST CHARGER",
+        "category":  "Charger",
+        "price":  450,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Sep 7, 2026, 09_23_30 PM.png",
+        "description": "A fast and efficient charger for your devices."
+    },
+    {
+        "id":  90,
+        "name":  "Earbuds",
+        "category":  "Earbuds",
+        "price":  700,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Sep 8, 2026, 11_20_00 PM.png",
+        "description": "Wireless earbuds for high-quality audio."
+    },
+    {
+        "id":  91,
+        "name":  " AirPods Pro 4",
+        "category":  "Earbuds",
+        "price":  500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Sep 8, 2026, 11_46_09 PM.png",
+        "description": "Premium wireless earbuds for an immersive audio experience."
+    },
+    {
+        "id":  92,
+        "name":  " AirPods pro 3",
+        "category":  "Earbuds",
+        "price":  1300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ChatGPT Image Sep 8, 2026, 11_55_10 PM.png",
+        "description": "Reliable wireless earbuds for everyday use."
+    },
+    {
+        "id":  93,
+        "name":  "C To Iphone Cbl",
+        "category":  "Cable",
+        "price":  350,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/ctiphone.jpg",
+        "description": "A reliable cable for connecting your devices."
+    },
+    {
+        "id":  94,
+        "name":  "D 93 smart watch",
+        "category":  "Smartwatches",
+        "price":  1500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (3).jfif",
+        "description": "A sleek and feature-rich smartwatch for everyday use."
+    },
+    {
+        "id":  95,
+        "name":  "D30 ultra2 +s9",
+        "category":  "Smartwatches",
+        "price":  1200,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (7).jfif",
+        "description": "A reliable smartwatch for everyday use."
+    },
+    {
+        "id":  96,
+        "name":  "Gen smart watch",
+        "category":  "Smartwatches",
+        "price":  1700,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (8).jfif",
+        "description": "A premium smartwatch for everyday use."
+    },
+    {
+        "id":  97,
+        "name":  "Crown 520 watch",
+        "category":  "Smartwatches",
+        "price":  1000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download (9).jfif",
+        "description": "A stylish and functional smartwatch for everyday use."
+    },
+    {
+        "id":  98,
+        "name":  "A89 smart watch",
+        "category":  "Smartwatches",
+        "price":  800,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/download.jfif",
+        "description": "A reliable smartwatch for everyday use."
+    },
+    {
+        "id":  99,
+        "name":  "Flash selfy ringlight",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  900,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/flash.jpg",
+        "description": "A versatile ringlight for enhanced selfies."
+    },
+    {
+        "id":  100,
+        "name":  " Bluetooth Speaker",
+        "category":  "Speaker",
+        "price":  1500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/image_671140c8.jpg",
+        "description": "A powerful Bluetooth speaker for great sound quality."
+    },
+    {
+        "id":  101,
+        "name":  "Earphone direct",
+        "category":  "Earbuds",
+        "price":  100,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/image_8bd07392.jpg",
+        "description": "A reliable pair of earbuds for clear audio quality."
+    },
+    {
+        "id":  102,
+        "name":  "SanDisk Ultra 16GB Memory Card",
+        "category":  "Memory",
+        "price": 1200,
+        "old":  0,
+        "tag":  "16GB",
+        "image":  "assets/images/product/images (1).jfif",
+        "description": "The SanDisk Ultra 16GB Memory Card is a high-performance storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  103,
+        "name":  "Headphone",
+        "category":  "Headphones",
+        "price":  800,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (10).jfif",
+        "description": "The Headphone is a high-quality audio accessory designed for immersive sound experiences. It features comfortable ear cushions, adjustable headband, and superior sound quality for music, calls, and gaming. With its sleek design and durable construction, the headphone is perfect for everyday use, whether at home, work, or on the go."
+    },
+    {
+        "id":  104,
+        "name":  "Fast Charger 35W iphone adapter",
+        "category":  "Charger",
+        "price":  700,
+        "old":  0,
+        "tag":  "CAR CHARGER",
+        "image":  "assets/images/product/iphon.jpg",
+        "description": "fast Charger 35W iPhone Adapter is a high-speed charging solution designed for Apple devices. It supports fast charging capabilities, allowing you to quickly power up your iPhone or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  105,
+        "name":  "SanDisk Ultra 4GB Memory Card",
+        "category":  "Memory",
+        "price":  500,
+        "old":  0,
+        "tag":  "4GB",
+        "image":  "assets/images/product/images (12).jfif",
+        "description": "The SanDisk Ultra 4GB Memory Card is a compact and reliable storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  106,
+        "name":  "Headphone",
+        "category":  "headphones",
+        "price":  800,
+        "old":  0,
+        "tag":  "2 METRES",
+        "image":  "assets/images/product/images (13).jfif",
+        "description": "The Headphone is a high-quality audio accessory designed for immersive sound experiences. It features comfortable ear cushions, adjustable headband, and superior sound quality for music, calls, and gaming. With its sleek design and durable construction, the headphone is perfect for everyday use, whether at home, work, or on the go."
+    },
+    {
+        "id":  107,
+        "name":  "Earbuds",
+        "category":  "Earbuds",
+        "price":  800,
+        "old":  0,
+        "tag":  "45W FAST CHARGER",
+        "image":  "assets/images/product/images (14).jfif",
+        "description": "The Earbuds are a pair of wireless headphones that offer a secure fit and excellent sound quality. They are perfect for listening to music, taking calls, and enjoying podcasts on the go. With their compact design and long battery life, these earbuds are ideal for daily use."
+    },
+    {
+        "id":  108,
+        "name":  "Earbuds",
+        "category":  "Earbuds",
+        "price":  1300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (15).jfif",
+        "description": "The Earbuds are a pair of wireless headphones that offer a secure fit and excellent sound quality. They are perfect for listening to music, taking calls, and enjoying podcasts on the go. With their compact design and long battery life, these earbuds are ideal for daily use."
+    },
+    {
+        "id":  109,
+        "name":  "Neack earphone",
+        "category":  "Earbuds",
+        "price":  1000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (16).jfif",
+        "description": "The Neck Earphone is a stylish and comfortable audio accessory designed for on-the-go listening. It features a flexible neckband that rests comfortably around your neck, providing a secure fit while allowing you to enjoy music, take calls, and stay connected. With its high-quality sound and long battery life, the Neck Earphone is perfect for daily use, workouts, and travel."
+    },
+    {
+        "id":  110,
+        "name":  "22-inch Ring Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  2500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (2).jfif",
+        "description": "The 22-inch Ring Light is a versatile lighting solution designed for photography, videography, and streaming. It features a bright and even light distribution, allowing you to capture high-quality images and videos in various settings. With its adjustable brightness and color temperature, the ring light is perfect for both professional and personal use."
+    },
+    {
+        "id":  111,
+        "name":  "10-inch Ring Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  700,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (20).jfif",
+        "description": "The 10-inch Ring Light is a compact and versatile lighting solution designed for photography, videography, and streaming. It features a bright and even light distribution, allowing you to capture high-quality images and videos in various settings. With its adjustable brightness and color temperature, the ring light is perfect for both professional and personal use."
+    },
+    {
+        "id":  112,
+        "name":  "35w adapter",
+        "category":  "Charger",
+        "price":  350,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (23).jfif",
+        "description": "The 35W Adapter is a versatile charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id":  113,
+        "name":  "c to earphone",
+        "category":  "Earbuds",
+        "price":  150,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (26).jfif",
+        "description": "The C to Earphone is a convenient audio accessory that allows you to connect your earphones to devices with a USB-C port. It provides high-quality sound and a secure connection, making it perfect for listening to music, taking calls, and enjoying podcasts on the go. With its compact design, the C to Earphone adapter is easy to carry and use with various devices."
+    },
+    {
+        "id":  114,
+        "name":  "Air max headphones",
+        "category":  "Headphones",
+        "price":  900,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (27).jfif",
+        "description": "The Air max headphones are a pair of high-quality wireless headphones designed for superior sound performance and comfort. With their sleek design and advanced features, they provide an immersive audio experience for music lovers and professionals alike."
+    },
+    {
+        "id":  115,
+        "name":  "SanDisk Ultra 2GB Memory Card",
+        "category":  "Memory",
+        "price":  300,
+        "old":  0,
+        "tag":  "2GB",
+        "image":  "assets/images/product/images (3).jfif",
+        "description": "The SanDisk Ultra 2GB Memory Card is a compact and reliable storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  116,
+        "name":  "Bluthoot speaker",
+        "category":  "speaker",
+        "price":  1200,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (34).jfif",
+        "description": "The Bluetooth Speaker is a portable audio device that delivers high-quality sound wirelessly. It features Bluetooth connectivity, allowing you to stream music from your smartphone, tablet, or other compatible devices. With its compact design and built-in rechargeable battery, the Bluetooth Speaker is perfect for outdoor gatherings, parties, or personal listening on the go."
+    },
+    {
+        "id":  117,
+        "name":  "Bluthoot speaker",
+        "category":  "Speaker",
+        "price":  1600,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (35).jfif",
+        "description": "The Bluetooth Speaker is a portable audio device that delivers high-quality sound wirelessly. It features Bluetooth connectivity, allowing you to stream music from your smartphone, tablet, or other compatible devices. With its compact design and built-in rechargeable battery, the Bluetooth Speaker is perfect for outdoor gatherings, parties, or personal listening on the go."
+    },
+    {
+        "id":  118,
+        "name":  "SanDisk Ultra 256GB Memory Card",
+        "category":  "Memory",
+        "price":  1600,
+        "old":  0,
+        "tag":  "256GB",
+        "image":  "assets/images/product/images (4).jfif",
+        "description": "The SanDisk Ultra 256GB Memory Card is a high-capacity storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer large files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  119,
+        "name":  "SanDisk Ultra 128GB Memory Card",
+        "category":  "Memory",
+        "price":  1200,
+        "old":  0,
+        "tag":  "128GB",
+        "image":  "assets/images/product/images (5).jfif",
+        "description": "The SanDisk Ultra 128GB Memory Card is a high-capacity storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer large files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  120,
+        "name":  "SanDisk Ultra 64GB Memory Card",
+        "category":  "Memory",
+        "price":  1000,
+        "old":  0,
+        "tag":  "64GB",
+        "image":  "assets/images/product/images (6).jfif",
+        "description": "The SanDisk Ultra 64GB Memory Card is a high-capacity storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer large files, photos, and videos. With its durable design, the memory card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  121,
+        "name":  "SanDisk 4GB MicroSD Card",
+        "category":  "Memory",
+        "price":  500,
+        "old":  0,
+        "tag":  "4GB",
+        "image":  "assets/images/product/images (7).jfif",
+        "description": "The SanDisk 4GB MicroSD Card is a compact and reliable storage solution for your devices. It offers fast read and write speeds, allowing you to quickly transfer files, photos, and videos. With its durable design, the microSD card is resistant to water, temperature, shock, and X-rays, ensuring your data remains safe in various conditions. Ideal for use in smartphones, cameras, and other compatible devices."
+    },
+    {
+        "id":  122,
+        "name":  "22-inch Ring Light",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  2500,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (8).jfif",
+        "description": "The 22-inch Ring Light is a versatile lighting solution designed for photography, videography, and streaming. It features a bright and even light distribution, allowing you to capture high-quality images and videos in various settings. With its adjustable brightness and color temperature, the ring light is perfect for both professional and personal use."
+    },
+    {
+        "id":  123,
+        "name":  "Flash selfy ringlight",
+        "category":  "Ringlight \u0026 Selfie Ringlight",
+        "price":  1300,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images (9).jfif",
+        "description": "The Flash Selfie Ring Light is a compact and portable lighting solution designed for enhancing selfies and video calls. It features a built-in flash that provides bright and even illumination, ensuring your face is well-lit in any environment. With its adjustable brightness settings and easy-to-use design, this ring light is perfect for social media enthusiasts, content creators, and anyone looking to improve their selfie game."
+    },
+    {
+        "id":  124,
+        "name":  "S9 ULTRA2 7 Smart Watch",
+        "category":  "Smartwatches",
+        "price":  2000,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/images.jfif",
+        "description": "The Smart Watch is a feature-rich wearable device that combines style and functionality. It offers fitness tracking, heart rate monitoring, notifications, and customizable watch faces. With its sleek design and long battery life, the smart watch is perfect for staying connected and managing your daily activities on the go."
+    },
+    {
+        "id":  125,
+        "name":  "18-inch Ring Light for Content Creators",
+        "category":  "Ringlight",
+        "price":  1200,
+        "old":  0,
+        "tag":  "RING LIGHT",
+        "image":  "assets/images/product/images.jpeg",
+        "description": "The 18-inch Ring Light for Content Creators is a professional lighting solution designed to enhance your photography and videography. It features adjustable brightness and color temperature settings, allowing you to achieve the perfect lighting for your content. With its sturdy tripod stand and easy-to-use controls, this ring light is ideal for YouTubers, streamers, and social media influencers looking to create high-quality visuals."
+    },
+    {
+        "id":  126,
+        "name":  "Wireless Speaker 857",
+        "category":  "Speaker",
+        "price":  700,
+        "old":  0,
+        "tag":  "PORTABLE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0009.jpg",
+        "description": "The Wireless Speaker 857 is a compact and portable audio device that delivers high-quality sound without the need for wires. It features Bluetooth connectivity, allowing you to stream music from your smartphone, tablet, or other compatible devices. With its built-in rechargeable battery, the speaker provides hours of playback time, making it perfect for outdoor gatherings, parties, or personal listening on the go."
+    },
+    {
+        "id":  127,
+        "name":  "Charge10 Bluetooth Speaker",
+        "category":  "Speaker",
+        "price":  2000,
+        "old":  0,
+        "tag":  "WIRELESS SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0010.jpg",
+        "description": "The Charge10 Bluetooth Speaker is a powerful and portable audio device that delivers exceptional sound quality. It features Bluetooth connectivity, allowing you to wirelessly stream music from your smartphone, tablet, or other compatible devices. With its long-lasting battery life and durable design, the Charge10 is perfect for outdoor adventures, parties, and everyday use."
+    },
+    {
+        "id":  128,
+        "name":  "BTS-2313 Karaoke Speaker",
+        "category":  "Speaker",
+        "price":  7500,
+        "old":  0,
+        "tag":  "KARAOKE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0011.jpg",
+        "description": "The BTS-2313 Karaoke Speaker is a high-quality audio device designed for karaoke enthusiasts. It features powerful sound output, built-in microphone inputs, and Bluetooth connectivity for wireless music streaming. With its sleek design and easy-to-use controls, the BTS-2313 is perfect for parties, events, and home entertainment."
+    },
+    {
+        "id":  129,
+        "name":  "LP Y100 Portable Speaker",
+        "category":  "Speaker",
+        "price":  5000,
+        "old":  0,
+        "tag":  "PORTABLE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0012.jpg",
+        "description": "The LP Y100 Portable Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  130,
+        "name":  "Studio 9 Pro RGB Speaker",
+        "category":  "Speaker",
+        "price":  7000,
+        "old":  0,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0013.jpg",
+        "description": "The Studio 9 Pro RGB Speaker is a premium audio device that combines high-quality sound with customizable RGB lighting effects. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a sleek design that enhances any space. With its vibrant lighting options and superior audio performance, the Studio 9 Pro is perfect for parties, gaming, and home entertainment."
+    },
+    {
+        "id":  131,
+        "name":  "A-768 Bass Speaker",
+        "category":  "Speaker",
+        "price":  700,
+        "old":  0,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0014.jpg",
+        "description": "The A-768 Bass Speaker is a powerful audio device designed for music lovers who appreciate deep, rich bass tones. It features a robust build and advanced sound technology to deliver an immersive listening experience."
+    },
+    {
+        "id":  132,
+        "name":  "X-2651 Mini Portable Speaker",
+        "category":  "Speaker",
+        "price":  500,
+        "old":  0,
+        "tag":  "MINI SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0015.jpg",
+        "description": "The X-2651 Mini Portable Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  133,
+        "name":  "SH-326 RGB Speaker",
+        "category":  "Speaker",
+        "price":  750,
+        "old":  1000,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0016.jpg",
+        "description": "The SH-326 RGB Speaker is a stylish audio device that combines high-quality sound with customizable RGB lighting effects. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a sleek design that enhances any space. With its vibrant lighting options and superior audio performance, the SH-326 is perfect for parties, gaming, and home entertainment."
+    },
+    {
+        "id":  134,
+        "name":  "KBroad LTS-16-42 Bluetooth Speaker",
+        "category":  "Speaker",
+        "price":  2000,
+        "old":  0,
+        "tag":  "WIRELESS SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0018.jpg",
+        "description": "The KBroad LTS-16-42 Bluetooth Speaker is a versatile audio device that delivers high-quality sound with wireless convenience. It features Bluetooth connectivity for seamless music streaming from your smartphone, tablet, or other compatible devices. With its built-in rechargeable battery, the speaker provides hours of playback time, making it perfect for outdoor gatherings, parties, and personal listening on the go."
+    },
+    {
+        "id":  135,
+        "name":  "SY-777 Portable Speaker",
+        "category":  "Speaker",
+        "price":  1000,
+        "old":  0,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0019.jpg",
+        "description": "The SY-777 Portable Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  136,
+        "name":  "Boomsbox 4 Portable Speaker",
+        "category":  "Speaker",
+        "price":  5000,
+        "old":  0,
+        "tag":  "BLUETOOTH SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0020.jpg",
+        "description": "The Boomsbox 4 Portable Speaker is a powerful audio device that delivers impressive sound quality with wireless convenience. It features Bluetooth connectivity for seamless music streaming from your smartphone, tablet, or other compatible devices. With its built-in rechargeable battery, the speaker provides extended playback time, making it perfect for outdoor events, parties, and personal listening on the go."
+    },
+    {
+        "id":  137,
+        "name":  "SoundBros RGB Soundbar",
+        "category":  "Speaker",
+        "price":  1500,
+        "old":  0,
+        "tag":  "RGB SOUNDBAR",
+        "image":  "assets/images/product/IMG-20260921-WA0021.jpg",
+        "description": "The SoundBros RGB Soundbar is a stylish audio device that delivers immersive sound quality with customizable RGB lighting effects. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a sleek design that enhances any space. With its vibrant lighting options and superior audio performance, the SoundBros RGB Soundbar is perfect for home theater setups and entertainment."
+    },
+    {
+        "id":  138,
+        "name":  "Qako QK-106S Speaker",
+        "category":  "Speaker",
+        "price":  600,
+        "old":  0,
+        "tag":  "PORTABLE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0022.jpg",
+        "description": "The Qako QK-106S Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  139,
+        "name":  "X-2652 Portable Speaker",
+        "category":  "Speaker",
+        "price":  550,
+        "old":  1000,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0023.jpg",
+        "description": "The X-2652 Portable Speaker is a versatile audio device that delivers impressive sound quality with wireless convenience. It features Bluetooth connectivity for seamless music streaming from your smartphone, tablet, or other compatible devices. With its built-in rechargeable battery, the speaker provides extended playback time, making it perfect for outdoor events, parties, and personal listening on the go."
+    },
+    {
+        "id":  140,
+        "name":  "X-311 Wireless Speaker",
+        "category":  "Speaker",
+        "price":  350,
+        "old":  0,
+        "tag":  "PORTABLE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0024.jpg",
+        "description": "The X-311 Wireless Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  141,
+        "name":  "X-312 Wireless Speaker",
+        "category":  "Speaker",
+        "price":  350,
+        "old":  0,
+        "tag":  "PORTABLE SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0025.jpg",
+        "description": "The X-312 Wireless Speaker is a compact and lightweight audio device that delivers high-quality sound on the go. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a durable design that makes it perfect for outdoor activities, travel, and everyday use."
+    },
+    {
+        "id":  142,
+        "name":  "XERTMT LED Bluetooth Speaker",
+        "category":  "Speaker",
+        "price":  900,
+        "old":  0,
+        "tag":  "RGB SPEAKER",
+        "image":  "assets/images/product/IMG-20260921-WA0026.jpg",
+        "description": "The XERTMT LED Bluetooth Speaker is a stylish audio device that delivers immersive sound quality with customizable RGB lighting effects. It features Bluetooth connectivity for wireless music streaming, a built-in rechargeable battery for extended playback time, and a sleek design that enhances any space. With its vibrant lighting options and superior audio performance, the XERTMT LED Bluetooth Speaker is perfect for home theater setups and entertainment."
+    },
+    {
+        "id":  143,
+        "name":  "Fast Charger 35W iphone full charger",
+        "category":  "Charger",
+        "price":  850,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/file_000000009fc48210a21753d710c1f9ae.png",
+        "description": "The Fast Charger 35W iPhone Full Charger is a high-speed charging solution designed for Apple devices. It delivers rapid charging capabilities, allowing you to quickly power up your iPhone or iPad. With its compact and lightweight design, the charger is easy to carry and perfect for travel. The built-in safety features protect your devices from overcharging and overheating, ensuring a safe and efficient charging experience."
+    },
+    {
+        "id":  144,
+        "name":  "Lens",
+        "category":  "Protecters \u0026 Cases",
+        "price":  50,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/lens.jpg",
+        "description": "The Lens is a high-quality optical accessory designed to enhance your photography and videography experience. It provides improved image clarity, sharpness, and color accuracy, allowing you to capture stunning visuals. Compatible with various cameras and smartphones, the lens is perfect for both amateur and professional photographers looking to elevate their creative work."
+    },
+    {
+        "id":  145,
+        "name":  "Nokia 235 4G Dual SIM Phone",
+        "category":  "Phones",
+        "price":  1500,
+        "old":  0,
+        "tag":  "4G PHONE",
+        "image":  "assets/images/product/Nokia-235-4G-Dual-Sim-Keypad-2024-Meteor-Grey-600x600-1.jpg",
+        "description": "The Nokia 235 4G Dual SIM Phone is a reliable communication device that offers excellent connectivity and performance. With its dual SIM capability, you can manage multiple numbers seamlessly. The phone features a user-friendly interface, long-lasting battery life, and a durable build that ensures longevity."
+    },
+    {
+        "id":  146,
+        "name":  "Extra Bass Wireless Headphones",
+        "category":  "Headphones",
+        "price":  600,
+        "old":  0,
+        "tag":  "BEST SELLER",
+        "image":  "assets/images/product/p47.jpg",
+        "description": "The Extra Bass Wireless Headphones are designed for music enthusiasts who crave deep, powerful bass. With Bluetooth connectivity, these headphones provide a wireless listening experience, allowing you to enjoy your favorite tunes without the hassle of cords. The comfortable ear cushions and adjustable headband ensure a perfect fit for extended listening sessions."
+    },
+    {
+        "id":  147,
+        "name":  "P9 Wireless Headphones",
+        "category":  "Headphones",
+        "price":  800,
+        "old":  0,
+        "tag":  "WIRELESS HEADPHONES",
+        "image":  "assets/images/product/promax.jpg",
+        "description": "The P9 Wireless Headphones offer exceptional sound quality and wireless convenience. With advanced noise cancellation technology, these headphones provide an immersive listening experience. The ergonomic design ensures comfort during extended use, making them ideal for music lovers and professionals alike."
+    },
+    {
+        "id":  148,
+        "name":  "LED Fill Light",
+        "category":  "Ringhlight",
+        "price":  700,
+        "old":  0,
+        "tag":  "LED LIGHT",
+        "image":  "assets/images/product/self led.jpg",
+        "description": "The LED Fill Light is a versatile lighting solution designed to enhance your photography and videography. It provides bright, even illumination, allowing you to achieve professional-quality lighting for your shoots. With adjustable brightness settings and a compact design, the LED Fill Light is perfect for content creators, vloggers, and photographers looking to improve their lighting setup."
+    },
+    {
+        "id":  149,
+        "name":  "Nokia 360",
+        "category":  "Phones",
+        "price":  1500,
+        "old":  0,
+        "tag":  "CHARGING CABLE",
+        "image":  "assets/images/product/shopping (1).webp",
+        "description": "The Nokia 360 is a reliable communication device that offers excellent connectivity and performance. With its dual SIM capability, you can manage multiple numbers seamlessly. The phone features a user-friendly interface, long-lasting battery life, and a durable build that ensures longevity."
+    },
+    {
+        "id":  150,
+        "name":  "c to c iphone cable",
+        "category":  "Cables",
+        "price":  100,
+        "old":  0,
+        "tag":  "CHARGING CABLE",
+        "image":  "assets/images/product/shopping (2).webp",
+        "description": "The c to c iphone cable is a high-quality charging cable designed for fast and efficient charging of your iPhone. With its durable construction and reliable connectivity, this cable ensures a seamless charging experience."
+    },
+    {
+        "id":  151,
+        "name":  "65w adapter",
+        "category":  "Charger",
+        "price":  350,
+        "old":  0,
+        "tag":  "",
+        "image":  "assets/images/product/shopping (4).webp",
+        "description": "The 65W Adapter is a versatile charging solution designed for various devices. It supports fast charging capabilities, allowing you to quickly power up your smartphone, tablet, or other compatible gadgets. The compact and lightweight design makes it easy to carry, while the built-in safety features protect your devices from overcharging and overheating."
+    },
+    {
+        "id": 152,
+        "name": "W58 selfy ringlight",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0016.jpg",
+        "description": "The W58 Selfie Ring Light is a compact and portable lighting solution designed to enhance your selfies and video calls. It features a built-in ring light that provides bright and even illumination, ensuring your face is well-lit in any environment. With its adjustable brightness settings and easy-to-use design, this ring light is perfect for social media enthusiasts, content creators, and anyone looking to improve their selfie game."
+
+    },
+    {
+        "id": 153,
+        "name": "DY 06 selfy ringlight",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0017.jpg",
+        "description": "The DY 06 Selfie Ring Light is a versatile lighting accessory designed to enhance your photography and videography. It features a built-in ring light that provides bright and even illumination, allowing you to capture high-quality selfies and videos. With adjustable brightness settings and a compact design, this ring light is perfect for content creators, vloggers, and anyone looking to improve their lighting setup."
+
+    },
+    {
+        "id": 154,
+        "name": "W70 selfy ringlight",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0018.jpg",
+        "description": "The W70 Selfie Ring Light is a compact and portable lighting solution designed to enhance your selfies and video calls. It features a built-in ring light that provides bright and even illumination, ensuring your face is well-lit in any environment. With its adjustable brightness settings and easy-to-use design, this ring light is perfect for social media enthusiasts, content creators, and anyone looking to improve their selfie game."
+
+    },
+    {
+        "id": 155,
+        "name": "M160 selfy ringlight",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0024.jpg",
+        "description": "The M160 Selfie Ring Light is a versatile lighting accessory designed to enhance your photography and videography. It features a built-in ring light that provides bright and even illumination, allowing you to capture high-quality selfies and videos. With adjustable brightness settings and a compact design, this ring light is perfect for content creators, vloggers, and anyone looking to improve their lighting setup."
+
+    },
+    {
+        "id": 156,
+        "name": "A 14 stand",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0023.jpg",
+        "description": "The A 14 Stand is a sturdy and adjustable support accessory designed for use with ring lights and other lighting equipment. It provides a stable base for your lighting setup, allowing you to position your ring light at the desired height and angle for optimal illumination. With its durable construction and easy-to-use design, the A 14 Stand is perfect for photographers, videographers, and content creators looking to enhance their lighting setup."
+
+    },
+    {
+        "id": 157,
+        "name": "B 17 stand",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0021.jpg",
+        "description": "The B 17 Stand is a sturdy and adjustable support accessory designed for use with ring lights and other lighting equipment. It provides a stable base for your lighting setup, allowing you to position your ring light at the desired height and angle for optimal illumination. With its durable construction and easy-to-use design, the B 17 Stand is perfect for photographers, videographers, and content creators looking to enhance their lighting setup."
+
+    },
+    {
+        "id": 158,
+        "name": "F06RGB selfy ringlight",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0015.jpg",
+        "description": "The F06RGB Selfie Ring Light is the best ring light for content creators and vloggers. It provides adjustable brightness and color temperature, allowing you to achieve the perfect lighting for your videos and photos. The ring light is compatible with various devices, including smartphones and cameras, making it versatile for different shooting setups."
+
+    },
+    {
+        "id": 159,
+        "name": "W88 selfy ringli",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/IMG-20261027-WA0014.jpg",
+        "description": "The W88 Selfie Ring Light is a compact and portable lighting solution designed to enhance your selfies and video calls. It features a built-in ring light that provides bright and even illumination, ensuring your face is well-lit in any environment. With its adjustable brightness settings and easy-to-use design, this ring light is perfect for social media enthusiasts, content creators, and anyone looking to improve their selfie game."
+
+    },
+    {
+        "id": 160,
+        "name": "selfy fill light clip",
+        "category": "Ringlight \u0026 Selfie Ringlight",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/Mini LED Selfie Fill Light Box.png",
+        "description": "The Selfie Fill Light Clip is a convenient accessory designed to enhance your selfies and video calls. It features a built-in LED light that provides bright and even illumination, ensuring your face is well-lit in any environment. The clip-on design allows for easy attachment to your smartphone or tablet, making it perfect for social media enthusiasts, content creators, and anyone looking to improve their selfie game."
+
+    },
+    {
+        "id": 161,
+        "name": "25 w full charger 17 pro max",
+        "category": "Charger",
+        "price":100,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/17 Pro Max Power Adapter Box.png",
+        "description": "The 25W Full Charger for 17 Pro Max is a high-performance charging solution designed to deliver fast and efficient power to your device. With its compact design and reliable performance, this charger is perfect for keeping your device powered up on the go."
+
+    },
+    {
+        "id": 162,
+        "name":"VBEC 15W USB TRAVEL CHARGER",
+        "category":"charger",
+        "price":400,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/VBEC 15W USB Travel Charger Set.png",
+        "description": "The VBEC 15W USB Travel Charger is a compact and efficient charging solution designed for travelers. It features a 15W output, allowing you to quickly charge your devices while on the go. With its lightweight design and universal compatibility, this charger is perfect for keeping your smartphone, tablet, or other USB-powered devices powered up during your travels."
+    },
+    {
+        "id":163,
+        "name":" AirPods case",
+        "category":"Protecters \u0026 Cases",
+        "price":150,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/shopping (13).webp",
+        "description": "The AirPods case is a protective accessory designed to keep your AirPods safe and secure. It features a durable construction and a sleek design, making it perfect for everyday use."
+    },
+    {
+        "id":164,
+        "name":" BATTERY",
+        "category":"Charger",
+        "price":500,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/shopping (14).webp",
+        "description": "The Battery is a reliable power source designed to provide long-lasting energy for your devices. It features a high-capacity design, ensuring that your devices stay powered throughout the day."
+    },
+    {
+        "id":165,
+        "name":"xb450 headphones ",
+        "category":"headphones",
+        "price":500,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/shopping (17).webp",
+        "description": "The xb450 headphones are a pair of high-quality wireless headphones designed for superior sound performance and comfort. With their sleek design and advanced features, they provide an immersive audio experience for music lovers and professionals alike."
+    }
+]

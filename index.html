@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10182b">
+  <meta name="description" content="ROBLEH HITECH COMPANY - Electronic accessories shop in Luthuli Complex, Nairobi. Countrywide delivery in Kenya.">
+  <title>ROBLEH HITECH COMPANY | Electronic Accessories</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="assets/images/logo/roblehlogo.jpg" as="image">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home">
+  <img src="assets/images/logo/roblehlogo.jpg"
+       alt="ROBLEH HITECH"
+       width="74"
+       height="74"
+       decoding="async">
+</a>
+  <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search accessories..." aria-label="Search products"><button aria-label="Search">⌕</button></form>
+  <nav class="header-actions">
+    <button class="text-action" id="accountBtn"><span>♙</span> My Account</button>
+    <button class="icon-button cart-top" id="cartBtn" aria-label="Open shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><i id="cartCount">0</i></button>
+    <button class="icon-button" id="noticeBtn" aria-label="Notifications"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i class="notification-count" id="noticeCount" hidden></i></button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="mobile-menu" id="mobileMenu" aria-label="Shop menu" aria-hidden="true">
+  <div class="mobile-menu-head"><b>SHOP MENU</b><button class="close-btn" id="menuClose" type="button" aria-label="Close menu">×</button></div>
+  <nav class="mobile-menu-links" aria-label="Shop information">
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Luthuli%20Complex%2C%20Nairobi%20Town%2C%20Kenya" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span><span>Get directions<small>Luthuli Complex, Nairobi Town</small></span></a>
+    <a href="https://wa.me/254700817147" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span><span>WhatsApp the shop<small>+254 700 817147</small></span></a>
+    <a href="#about"><span aria-hidden="true">ⓘ</span><span>About the shop<small>Who we are and what we offer</small></span></a>
+    <button type="button" id="termsBtn"><span aria-hidden="true">▤</span><span>Terms &amp; Conditions<small>Ordering, delivery and returns</small></span></button>
+  </nav>
+</aside>
+<main id="home">
+  <section class="hero-wrap">
+    <div class="hero" id="hero">
+      <div class="hero-track" id="heroTrack" aria-live="polite"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-ad-caption" id="heroAdCaption" aria-live="polite"></div>
+      <a class="hero-ad-link" id="heroAdLink" target="_blank" rel="noopener noreferrer" hidden>LEARN MORE →</a>
+      <div class="hero-copy"><span class="eyebrow">ROBLEH HITECH COMPANY</span><h1>Sound. Power.<br><em>Smart Accessories.</em></h1><p>Quality electronic accessories at affordable prices.</p><a class="primary-btn" href="#shop">SHOP NOW <span>→</span></a></div>
+      <button class="slide-arrow prev" id="prevSlide" aria-label="Previous slide">‹</button>
+      <button class="slide-arrow next" id="nextSlide" aria-label="Next slide">›</button>
+      <div class="dots" id="slideDots" aria-label="Choose slide"></div>
+    </div>
+  </section>
+  <section class="quick-info">
+    <a class="shop-location" href="https://www.google.com/maps/search/?api=1&query=Luthuli%20Complex%2C%20Nairobi%20Town%2C%20Kenya" target="_blank" rel="noopener noreferrer" aria-label="Find ROBLEH HITECH at Luthuli Complex, Nairobi Town on Google Maps"><span class="info-icon" aria-hidden="true">⌖</span><p><b>Visit Our Shop</b><small>Luthuli Complex, Nairobi Town</small></p></a>
+    <div><span class="info-icon">◷</span><p><b>Open 24 Hours</b><small>7 days a week</small></p></div>
+    <div><span class="info-icon">♧</span><p><b>Countrywide Delivery</b><small>Anywhere in Kenya</small></p></div>
+    <div><span class="info-icon">▣</span><p><b>Easy Ordering</b><small>Order through WhatsApp</small></p></div>
+  </section>
+  <section class="section categories-section">
+    <div class="section-heading">
+      <div><span class="eyebrow">FIND WHAT YOU NEED</span><h2>Shop by Category🔊</h2></div>
+      <a href="#shop" class="plain-link">View all products →</a>
+    </div>
+    <div class="category-list" id="categoryList"></div>
+  </section>
+
+  <section class="section products-section" id="shop">
+    <div class="section-heading">
+      <div><span class="eyebrow">OUR COLLECTION</span><h2>Popular Products</h2><p class="muted" id="resultLabel">Explore our latest electronic accessories</p></div>
+      <select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name</option></select>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>No products match your search.</p>
+  </section>
+
+  <section class="promo" id="about">
+    <div><span class="eyebrow">WHY SHOP WITH US?</span><h2>Great gadgets.<br>Fair prices.</h2><p>Get the accessories you need, with convenient ordering and delivery across Kenya.</p><a class="primary-btn" href="#shop">EXPLORE PRODUCTS →</a></div>
+    <div class="promo-art"><span>ROBLEH</span><b>HITECH</b><small>SAF. NL. MMANGANCII</small></div>
+  </section>
+
+  <div class="modal account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="modal-head"><div><span class="eyebrow">WELCOME</span><h2 id="accountTitle">My Account</h2></div><button class="close-btn" data-close aria-label="Close account">×</button></div>
+    <p class="muted" id="accountIntro">Enter your details to save your shopping information on this device.</p>
+    <form id="accountForm" class="form-stack">
+      <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
+      <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. It will be sent in +254 format.</small></label>
+      <label>Delivery location<input id="customerLocation" required autocomplete="street-address" placeholder="Town / estate"></label>
+      <button class="primary-btn full" id="accountSubmit">SAVE DETAILS</button>
+    </form>
+    <p class="small-note" id="accountStatus">Your details and order requests stay in this browser.</p>
+    <section class="account-orders" aria-labelledby="accountOrdersTitle"><h3 id="accountOrdersTitle">Your order history</h3><div id="accountOrders"><p class="muted">No orders yet.</p></div></section>
+  </div>
+
+  <div class="modal small-modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="modal-head"><div><span class="eyebrow">LATEST PRODUCTS</span><h2 id="noticeTitle">Notifications</h2></div><button class="close-btn" data-close aria-label="Close notifications">×</button></div>
+    <div class="new-arrival-list" id="newArrivalList"></div><button class="outline-btn full" data-close>GOT IT</button>
+  </div>
+
+  <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-head"><div><span class="eyebrow">PRODUCT DETAILS</span><h2 id="productModalTitle">Product</h2></div><button class="close-btn" data-close aria-label="Close product details">×</button></div>
+    <div id="productDetailContent"></div>
+  </div>
+
+  <div class="modal small-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+    <div class="modal-head"><div><span class="eyebrow">PLEASE NOTE</span><h2 id="termsTitle">Terms &amp; Conditions</h2></div><button class="close-btn" data-close aria-label="Close terms">×</button></div>
+    <ul class="terms-list">
+      <li>Prices and product availability may change; confirm details with the shop before ordering.</li>
+      <li>Orders are requests until confirmed by ROBLEH HITECH on WhatsApp.</li>
+      <li>Delivery coverage, timing and charges are confirmed when you place your order.</li>
+      <li>Contact the shop by phone number 0740288129 or on WhatsApp promptly if an item arrives damaged or incorrect so the team can assist.</li>
+    </ul>
+    <button class="outline-btn full" data-close>GOT IT</button>
+  </div>
+
+  <div class="modal video-ads-modal" id="videoAdsModal" role="dialog" aria-modal="true" aria-labelledby="videoAdsTitle">
+    <div class="modal-head"><div><span class="eyebrow">SLIDER PROMOTIONS</span><h2 id="videoAdsTitle">Manage video ads</h2></div><button class="close-btn" data-close aria-label="Close video ad manager">×</button></div>
+    <p class="muted">Add a direct MP4 video URL or a path such as assets/videos/promo.mp4. Videos play muted in the slider; visitors can turn sound on with the video controls.</p>
+    <form id="videoAdForm" class="form-stack">
+      <label>Ad title<input id="videoAdTitle" required maxlength="100" placeholder="New product promotion"></label>
+      <label>Video URL or file path<input id="videoAdSource" required type="text" placeholder="assets/videos/promo.mp4"></label>
+      <label>Optional destination link<input id="videoAdLink" type="url" placeholder="https://example.com/product"></label>
+      <button class="primary-btn full" type="submit">ADD VIDEO AD TO SLIDER</button>
+    </form>
+    <div class="video-ad-list" id="videoAdList"></div>
+    <button class="outline-btn full" id="exportVideoAdsBtn" type="button">DOWNLOAD ADS JSON TO PUBLISH</button>
+    <p class="small-note">Ads added here are saved in this browser. To publish them for all visitors, download the JSON and replace assets/video-ads.json with it.</p>
+    <button class="outline-btn full" id="resetVideoAdsBtn" type="button">RESET TO PUBLISHED ADS</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head"><h2>Your Cart</h2><button class="close-btn" data-close aria-label="Close shopping cart">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom"><div class="total-row"><span>Total</span><b id="cartTotal">KSh 0</b></div><button class="primary-btn full" id="checkoutBtn">CHECKOUT ON WHATSAPP</button><button class="outline-btn full" id="continueBtn">CONTINUE SHOPPING</button></div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div><b class="footer-brand">ROBLEH <span style="color:#07ef13">HITECH</span></b><p>Electronic Accessories Shop<br>Luthuli Complex, Nairobi Town</p></div>
+  <div><b>Quick Links</b><a href="#home">Home</a><a href="#shop">Shop Products</a><a href="#shop">Categories</a></div>
+  <div><b>My Account</b><a href="#" id="footerAccount">Account &amp; Orders</a><a href="#" id="footerContact">Contact us on WhatsApp</a><a href="#" id="manageVideoAdsBtn">Manage video ads</a><span>Countrywide delivery in Kenya</span></div>
+  <div class="copyright">© <span id="year"></span> ROBLEH HITECH COMPANY. All rights reserved.</div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

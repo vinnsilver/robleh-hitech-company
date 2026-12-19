@@ -1,0 +1,398 @@
+﻿// ROBLEH HITECH COMPANY storefront interactions
+// Replace this number with the shop's WhatsApp number, including country code, without +.
+const WHATSAPP_NUMBER = "254700817147";
+const KNOWN_PRODUCTS_KEY="roblehKnownProducts";
+const NEW_PRODUCTS_KEY="roblehNewProductNotifications";
+const SEEN_NEW_PRODUCTS_KEY="roblehSeenNewProductNotifications";
+const DELETED_PRODUCTS_KEY="roblehDeletedProducts";
+const VIDEO_ADS_KEY="roblehVideoAds";
+
+// Products are loaded from assets/products.json. Saved edits are stored in this browser.
+let products = [];
+const slides=[];
+let videoAds=[];
+
+async function loadProductCatalog(){
+  try{
+    const response=await fetch(`assets/products.json?v=${Date.now()}`,{cache:"no-store"});
+    if(!response.ok)throw new Error("Could not load products.json");
+    const published=normalizeCatalog(await response.json())||[];
+    const saved=savedCatalog();
+    const deleted=storedStringSet(DELETED_PRODUCTS_KEY);
+    const publishedIds=new Set(published.map(product=>String(product.id)));
+
+    // Published products.json is the source of truth on every device.
+    // Only keep local additions not present in the published catalog.
+    const localAdditions=saved.filter(product=>!publishedIds.has(String(product.id))&&!deleted.has(String(product.id)));
+    products=normalizeCatalog([
+      ...published.filter(product=>!deleted.has(String(product.id))),
+      ...localAdditions
+    ]);
+  }catch(error){
+    products=savedCatalog()||[];
+    console.warn("Product catalog is unavailable.",error);
+  }
+  videoAds=await loadVideoAds();
+  const detectedProducts=trackNewProducts();
+  rebuildSlides();
+  populateProductEditor();
+  renderCategories();
+  renderProducts();renderCart();renderNotifications();renderVideoAds();setSlide(0);scheduleNextSlide();
+  if(detectedProducts.length)toast(`${detectedProducts.length} new product${detectedProducts.length===1?"":"s"} added`);
+}
+
+// EDIT PRODUCTS HERE: update each product's name, category, price, old price, and image.
+// const products = [
+//  {id:1,name:"Extra Bass Wireless Headphones",category:"Headphones",price:300,old:400,tag:"BEST SELLER",image:"assets/images/product/p47.jpg"},
+//  {id:2,name:"Wireless Bluetooth Speaker",category:"Speaker",price:1499,old:1900,tag:"POPULAR",image:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=80"},
+//  {id:3,name:"Wireless AirPods",category:"Earbuds",price:1299,old:1700,tag:"NEW ARRIVAL",image:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=80"},
+//  {id:4,name:"Fast Charger 25W",category:"Charger",price:850,old:1100,tag:"",image:"assets/images/product/iphon.jpg"},
+//  {id:5,name:"USB-C Fast Charging Cable",category:"Cable",price:350,old:500,tag:"",image:"assets/images/product/ctiphone.jpg"},
+//  {id:6,name:"Smart Watch",category:"Smartwatches",price:1850,old:2300,tag:"TRENDING",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"},
+//  {id:7,name:"Phone Protective Case",category:"Protecters&cases",price:450,old:600,tag:"",image:"https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80"},
+//  {id:8,name:"Power Bank 10000mAh",category:"Charger",price:1650,old:2100,tag:"TOP SELLER",image:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=700&q=80"}
+//  ,{id:9,name:"Wireless Speaker 857",category:"Speaker",price:700,old:0,tag:"PORTABLE SPEAKER",image:"assets/images/product/IMG-20260921-WA0009.jpg"}
+//  ,{id:10,name:"Charge10 Bluetooth Speaker",category:"Speaker",price:2000,old:0,tag:"WIRELESS SPEAKER",image:"assets/images/product/IMG-20260921-WA0010.jpg"}
+//  ,{id:11,name:"BTS-2313 Karaoke Speaker",category:"Speaker",price:7500,old:0,tag:"KARAOKE SPEAKER",image:"assets/images/product/IMG-20260921-WA0011.jpg"}
+//  ,{id:12,name:"LP Y100 Portable Speaker",category:"Speaker",price:5000,old:0,tag:"PORTABLE SPEAKER",image:"assets/images/product/IMG-20260921-WA0012.jpg"}
+//  ,{id:13,name:"Studio 9 Pro RGB Speaker",category:"Speaker",price:7000,old:0,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0013.jpg"}
+//  ,{id:14,name:"A-768 Bass Speaker",category:"Speaker",price:700,old:0,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0014.jpg"}
+//  ,{id:15,name:"X-2651 Mini Portable Speaker",category:"Speaker",price:500,old:0,tag:"MINI SPEAKER",image:"assets/images/product/IMG-20260921-WA0015.jpg"}
+//  ,{id:16,name:"SH-326 RGB Speaker",category:"Speaker",price:750,old:1000,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0016.jpg"}
+//  ,{id:17,name:"KBroad LTS-16-42 Bluetooth Speaker",category:"Speaker",price:2000,old:0,tag:"WIRELESS SPEAKER",image:"assets/images/product/IMG-20260921-WA0018.jpg"}
+//  ,{id:18,name:"SY-777 Portable Speaker",category:"Speaker",price:1000,old:0,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0019.jpg"}
+//  ,{id:19,name:"Boomsbox 4 Portable Speaker",category:"Speaker",price:5000,old:0,tag:"BLUETOOTH SPEAKER",image:"assets/images/product/IMG-20260921-WA0020.jpg"}
+//  ,{id:20,name:"SoundBros RGB Soundbar",category:"Speaker",price:1500,old:0,tag:"RGB SOUNDBAR",image:"assets/images/product/IMG-20260921-WA0021.jpg"}
+//  ,{id:21,name:"Qako QK-106S Speaker",category:"Speaker",price:600,old:0,tag:"PORTABLE SPEAKER",image:"assets/images/product/IMG-20260921-WA0022.jpg"}
+//  ,{id:22,name:"X-2652 Portable Speaker",category:"Speaker",price:550,old:1000,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0023.jpg"}
+//  ,{id:23,name:"X-311 Wireless Speaker",category:"Speaker",price:350,old:0,tag:"PORTABLE SPEAKER",image:"assets/images/product/IMG-20260921-WA0024.jpg"}
+//  ,{id:24,name:"X-312 Wireless Speaker",category:"Speaker",price:350,old:0,tag:"PORTABLE SPEAKER",image:"assets/images/product/IMG-20260921-WA0025.jpg"}
+//  ,{id:25,name:"XERTMT LED Bluetooth Speaker",category:"Speaker",price:900,old:0,tag:"RGB SPEAKER",image:"assets/images/product/IMG-20260921-WA0026.jpg"}
+//  ,{id:26,name:"Nokia 310",category:"Nokia 3310",price:null,old:0,tag:"RING LIGHT",image:"assets/images/product/shopping.webp"}
+//  ,{id:27,name:"LED Fill Light",category:"Ringhlight",price:null,old:0,tag:"LED LIGHT",image:"assets/images/product/self led.jpg"}
+//  ,{id:28,name:"SanDisk Ultra 512GB Memory Card",category:"Memory",price:400,old:2000,tag:"512GB",image:"assets/images/product/0t.jfif"}
+//  ,{id:29,name:"SanDisk Ultra 16GB Memory Card",category:"Memory",price:null,old:0,tag:"16GB",image:"assets/images/product/images (1).jfif"}
+//  ,{id:30,name:"SanDisk Ultra 4GB Memory Card",category:"Memory",price:null,old:0,tag:"4GB",image:"assets/images/product/images (12).jfif"}
+//  ,{id:31,name:"SanDisk Ultra 2GB Memory Card",category:"Memory",price:null,old:0,tag:"2GB",image:"assets/images/product/images (3).jfif"}
+//  ,{id:32,name:"SanDisk Ultra 256GB Memory Card",category:"Memory",price:null,old:0,tag:"256GB",image:"assets/images/product/images (4).jfif"}
+//  ,{id:33,name:"SanDisk Ultra 128GB Memory Card",category:"Memory",price:null,old:0,tag:"128GB",image:"assets/images/product/images (5).jfif"}
+//  ,{id:34,name:"SanDisk Ultra 64GB Memory Card",category:"Memory",price:null,old:0,tag:"64GB",image:"assets/images/product/images (6).jfif"}
+//  ,{id:35,name:"SanDisk 4GB MicroSD Card",category:"Memory",price:500,old:400,tag:"4GB",image:"assets/images/product/images (7).jfif"}
+//  ,{id:36,name:"Anker Multi-Port Car Charger",category:"Charger",price:null,old:0,tag:"CAR CHARGER",image:"assets/images/product/images (11).jfif"}
+//  ,{id:37,name:"Headphone",category:"headphones",price:null,old:0,tag:"2 METRES",image:"assets/images/product/images (13).jfif"}
+//  ,{id:38,name:"Earbuds",category:"Earbuds",price:null,old:0,tag:"45W FAST CHARGER",image:"assets/images/product/images (14).jfif"}
+//  ,{id:39,name:"18-inch Ring Light for Content Creators",category:"Ringlight",price:null,old:0,tag:"RING LIGHT",image:"assets/images/product/images.jpeg"}
+//  ,{id:40,name:"P9 Wireless Headphones",category:"Headphones",price:null,old:0,tag:"WIRELESS HEADPHONES",image:"assets/images/product/promax.jpg"}
+//  ,{id:41,name:"Nokia 235 4G Dual SIM Phone",category:"Phones",price:null,old:0,tag:"4G PHONE",image:"assets/images/product/Nokia-235-4G-Dual-Sim-Keypad-2024-Meteor-Grey-600x600-1.jpg"}
+//  ,{id:42,name:"Nokia 360",category:"Phones",price:null,old:0,tag:"CHARGING CABLE",image:"assets/images/product/shopping (1).webp"}
+//  ,{id:43,name:"USB-C Fast Charging Cable",category:"Cables",price:null,old:0,tag:"CHARGING CABLE",image:"assets/images/product/shopping (2).webp"}
+//  ,{id:44,name:"head phone",category:"HEADPHONES",price:null,old:0,tag:"HEADPHONES",image:"assets/images/product/assets/images/product/1 (19).jpg"}
+// ];
+let activeCategory="All", searchTerm="", slideIndex=0, slideAnimationTimer, lastSlideEffect="", pendingOrder=null, cart=JSON.parse(localStorage.getItem("roblehCart")||"{}");
+const $=s=>document.querySelector(s), money=n=>"KSh "+Number(n).toLocaleString("en-KE");
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400)}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function productDescription(product){
+ const description=String(product.description||"").trim();
+ if(description)return description;
+ const name=String(product.name||"This product").trim();
+ const category=String(product.category||"accessories").trim();
+ return `${name} is available in our ${category} collection. Contact ROBLEH HITECH to confirm its features, compatibility, and current availability.`;
+}
+function saveCart(){localStorage.setItem("roblehCart",JSON.stringify(cart));renderCart()}
+function normalizeSearchText(value){return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
+function renderProducts(){
+ const searchTerms=normalizeSearchText(searchTerm).split(/\s+/).filter(Boolean);
+ let list=products.filter(p=>{
+  const matchesCategory=activeCategory==="All"||categoryAliases(p.category)===categoryAliases(activeCategory);
+  const searchableText=normalizeSearchText(`${p.name} ${p.category} ${productDescription(p)} ${p.tag||""}`);
+  return matchesCategory&&searchTerms.every(term=>searchableText.includes(term));
+ });
+ const sort=$("#sortSelect").value;
+ if(sort==="low")list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==="high")list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ $("#resultLabel").textContent=searchTerm?`${list.length} result(s) for "${searchTerm}"`:"Explore our latest electronic accessories";
+ $("#emptyState").hidden=list.length!==0;
+ renderProductCards(list);
+}
+function renderProductCards(list){
+  const fragment=document.createDocumentFragment();
+  const template=document.createElement("template");
+  template.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><button class="product-photo-btn" data-view="${p.id}" type="button" aria-label="View ${p.name} details"><img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" width="300" height="300"></button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><p class="product-description">${escapeHTML(productDescription(p))}</p><div class="price-row"><span class="price">${p.price==null?"Contact for price":money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div><div class="product-actions">${p.price==null?`<button class="wa-btn" data-order="${p.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${p.id}">ADD TO CART</button><button class="wa-btn" data-order="${p.id}">WHATSAPP</button>`}</div></div></article>`).join("");
+  fragment.append(template.content);
+  $("#productGrid").replaceChildren(fragment);
+ }
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function renderCategories(){
+ const names=["All","Speakers","Headphones","Phones","Charger","Cables","Smartwatches","Earbuds","Adapters","Memory","Ringlight & Selfie Ringlight","Protecters & Cases","Gadgets"];
+ const icons={All:"▦",Speakers:"▣",Headphones:"◉",Phones:"▯",Charger:"ϟ",Cables:"⌁",Smartwatches:"◷",Earbuds:"◌",Adapters:"⊕",Memory:"▤","Ringlight & Selfie Ringlight":"☀","Protecters & Cases":"◇",Gadgets:"⌘"};
+ const container=$("#categoryList");
+ if(!container)return;
+ container.innerHTML=names.map(name=>`<button type="button" class="category${activeCategory===name?" active":""}" data-category="${name}"><span>${icons[name]||"▦"}</span>${name}</button>`).join("");
+}
+function renderCart(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0),count=entries.reduce((s,[id,q])=>s+q,0),total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id===+id)?.price||0)*q,0);
+ const countBadge=$("#cartCount");countBadge.textContent=count;countBadge.hidden=count===0;$("#cartTotal").textContent=money(total);
+ $("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><b>${p.name}</b><small class="cart-item-price">${money(p.price)} each</small><strong class="cart-line-total">${money((p.price||0)*q)}</strong><div class="qty"><button data-qty="${id}" data-change="-1" aria-label="Decrease ${p.name} quantity">−</button><b>${q}</b><button data-qty="${id}" data-change="1" aria-label="Increase ${p.name} quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):'<p class="muted cart-empty-message">Your cart is empty. Add a product to get started.</p>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;saveCart();toast("Added to your cart")}
+function panelsOpen(){return $("#cartDrawer").classList.contains("open")||$("#mobileMenu").classList.contains("open")||[...document.querySelectorAll(".modal")].some(modal=>modal.classList.contains("show"))}
+function pushPanelHistory(){
+ if(history.state?.roblehPanel)return;
+ const currentState=history.state&&typeof history.state==="object"?history.state:{};
+ history.pushState({...currentState,roblehPanel:true},"",location.href);
+}
+function openCart(){if(!panelsOpen())pushPanelHistory();$("#cartDrawer").classList.add("open");$("#overlay").classList.add("show")}
+function closePanels(fromHistory=false){
+ const accountWasOpen=$("#accountModal").classList.contains("show");
+ $("#cartDrawer").classList.remove("open");$("#overlay").classList.remove("show");document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));
+ setMobileMenu(false,true);
+ if(accountWasOpen)pendingOrder=null;
+ if(!fromHistory&&history.state?.roblehPanel)history.back();
+}
+function showModal(id){const wasOpen=panelsOpen();closePanels(true);if(!wasOpen)pushPanelHistory();$("#"+id).classList.add("show");$("#overlay").classList.add("show")}
+window.addEventListener("popstate",()=>closePanels(true));
+function showProduct(id){
+ const product=products.find(item=>item.id===id);
+ if(!product)return;
+ const modalWasOpen=$("#productModal").classList.contains("show");
+ const category=categoryAliases(product.category);
+ const related=products.filter(item=>item.id!==id&&categoryAliases(item.category)===category).sort((a,b)=>{
+  const target=product.price??0;
+  const distance=item=>item.price==null?Number.MAX_SAFE_INTEGER:Math.abs(item.price-target);
+  const priceDifference=distance(a)-distance(b);
+  return priceDifference||a.name.localeCompare(b.name);
+ });
+ $("#productModalTitle").textContent=product.name;
+ $("#productDetailContent").innerHTML=`<div class="product-detail-layout"><img class="product-detail-image" src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/700x600/f4f6f9/172033?text=ROBLEH+HITECH'"><div class="product-detail-info"><span class="product-category">${product.category}</span><h3>${product.name}</h3><div class="price-row"><span class="price">${product.price==null?"Contact for price":money(product.price)}</span>${product.old?`<span class="old-price">${money(product.old)}</span>`:""}</div><p class="muted">${escapeHTML(productDescription(product))}</p><div class="product-actions">${product.price==null?`<button class="wa-btn" data-order="${product.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${product.id}">ADD TO CART</button><button class="wa-btn" data-order="${product.id}">WHATSAPP</button>`}</div></div></div><section class="related-products"><div class="related-products-heading"><h3>Similar ${category} products (${related.length})</h3><div class="similar-controls"><button type="button" class="similar-arrow" data-similar-prev aria-label="Scroll similar products left">‹</button><button type="button" class="similar-arrow" data-similar-next aria-label="Scroll similar products right">›</button></div></div><div class="similar-grid">${related.map(item=>`<button class="similar-product" type="button" data-view="${item.id}" aria-label="View ${item.name}"><img src="${item.image}" alt="" onerror="this.src='https://placehold.co/300x240/f4f6f9/172033?text=ROBLEH+HITECH'"><span>${item.name}</span><b>${item.price==null?"Contact for price":money(item.price)}</b></button>`).join("")||`<p class="muted">No other products in this category yet.</p>`}</div></section>`;
+ const similarGrid=$("#productDetailContent .similar-grid");
+ if(similarGrid){
+  similarGrid.addEventListener("wheel",event=>{
+   if(Math.abs(event.deltaY)>Math.abs(event.deltaX)&&similarGrid.scrollWidth>similarGrid.clientWidth){
+    event.preventDefault();
+    similarGrid.scrollBy({left:event.deltaY,behavior:"smooth"});
+   }
+  },{passive:false});
+ }
+ if(modalWasOpen){
+  const modal=$("#productModal");
+  modal.scrollTop=0;
+  modal.scrollTo({top:0,behavior:"auto"});
+  requestAnimationFrame(()=>{modal.scrollTop=0;modal.scrollTo({top:0,behavior:"auto"})});
+ }else{
+  showModal("productModal");
+ }
+}
+function productNotificationKey(product){return JSON.stringify([String(product.id),product.name,product.image])}
+function storedStringSet(key){
+ try{const values=JSON.parse(localStorage.getItem(key)||"[]");return new Set(Array.isArray(values)?values.filter(value=>typeof value==="string"):[])}catch{return new Set()}
+}
+function trackNewProducts(){
+ const current=products.map(productNotificationKey),known=storedStringSet(KNOWN_PRODUCTS_KEY);
+ let hasBaseline=false;
+ try{hasBaseline=localStorage.getItem(KNOWN_PRODUCTS_KEY)!==null}catch{return []}
+ const added=hasBaseline?current.filter(key=>!known.has(key)):[];
+ try{
+  localStorage.setItem(KNOWN_PRODUCTS_KEY,JSON.stringify(current));
+  if(added.length){const notified=storedStringSet(NEW_PRODUCTS_KEY);added.forEach(key=>notified.add(key));localStorage.setItem(NEW_PRODUCTS_KEY,JSON.stringify([...notified]))}
+ }catch(error){console.warn("Product notifications could not be saved.",error)}
+ return added;
+}
+function newArrivalProducts(){
+ const notified=storedStringSet(NEW_PRODUCTS_KEY);
+ return products.filter(product=>(product.tag||"").toLowerCase().includes("new arrival")||notified.has(productNotificationKey(product)));
+}
+function seenNewArrivalIds(){
+ try{
+  const ids=JSON.parse(localStorage.getItem("roblehSeenNewArrivals")||"[]");
+  return new Set(Array.isArray(ids)?ids:[]);
+ }catch{return new Set()}
+}
+function renderNotifications(){
+ const arrivals=newArrivalProducts(),seen=seenNewArrivalIds(),notified=storedStringSet(NEW_PRODUCTS_KEY),seenNewProducts=storedStringSet(SEEN_NEW_PRODUCTS_KEY);
+ const unreadCount=arrivals.filter(product=>(notified.has(productNotificationKey(product))&&!seenNewProducts.has(productNotificationKey(product)))||((product.tag||"").toLowerCase().includes("new arrival")&&!seen.has(product.id))).length;
+ const badge=$("#noticeCount");
+ badge.textContent=unreadCount;
+ badge.hidden=unreadCount===0;
+ $("#noticeBtn").setAttribute("aria-label",unreadCount?`Notifications, ${unreadCount} unread new arrival${unreadCount===1?"":"s"}`:"Notifications");
+ $("#newArrivalList").innerHTML=arrivals.length?arrivals.map(product=>`<button class="arrival-item" type="button" data-view="${product.id}" aria-label="View new arrival: ${product.name}"><img src="${product.image}" alt="" onerror="this.src='https://placehold.co/120x120/f4f6f9/172033?text=NEW'"><span class="arrival-copy"><b>${product.name}</b><small>${product.category} Â· ${product.price==null?"Contact for price":money(product.price)}</small></span></button>`).join(""):'<p class="muted no-arrivals">No new arrivals right now.</p>';
+}
+function openNotifications(){
+ const seen=seenNewArrivalIds();
+ newArrivalProducts().forEach(product=>seen.add(product.id));
+ localStorage.setItem("roblehSeenNewArrivals",JSON.stringify([...seen]));
+ const seenProducts=storedStringSet(SEEN_NEW_PRODUCTS_KEY);
+ newArrivalProducts().forEach(product=>{const key=productNotificationKey(product);if(storedStringSet(NEW_PRODUCTS_KEY).has(key))seenProducts.add(key)});
+ localStorage.setItem(SEEN_NEW_PRODUCTS_KEY,JSON.stringify([...seenProducts]));
+ renderNotifications();
+ showModal("noticeModal");
+}
+function normalizeKenyanPhone(value){
+ let digits=String(value||"").replace(/\D/g,"");
+ if(digits.startsWith("0"))digits=`254${digits.slice(1)}`;
+ else if(digits.length===9&&/^[17]/.test(digits))digits=`254${digits}`;
+ return /^254[17]\d{8}$/.test(digits)?`+${digits}`:"";
+}
+function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim()}}
+function savedCustomer(){try{return JSON.parse(localStorage.getItem("roblehCustomer")||"{}")}catch{return {}}}
+function sendWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(url,"_blank","noopener");}
+function renderAccountOrders(){
+ let orders=[];
+ try{orders=JSON.parse(localStorage.getItem("roblehOrders")||"[]");if(!Array.isArray(orders))orders=[]}catch{}
+ const container=$("#accountOrders");
+ if(!orders.length){container.innerHTML='<p class="muted">No orders yet.</p>';return}
+ container.replaceChildren(...orders.slice().reverse().map(order=>{
+  const card=document.createElement("article"),heading=document.createElement("div"),date=document.createElement("time"),items=document.createElement("div"),status=document.createElement("small");
+  card.className="account-order";heading.className="account-order-heading";date.className="account-order-date";items.className="account-order-items";status.className="account-order-status";
+  heading.textContent=order.total==null?"Order request":"Order request Â· "+money(order.total);
+  const created=new Date(order.createdAt);
+  if(Number.isNaN(created.getTime()))date.textContent="Date and time unavailable";
+  else{date.dateTime=created.toISOString();date.textContent=created.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
+  (order.items||[]).forEach(item=>{const row=document.createElement("div"),image=document.createElement("img"),name=document.createElement("span"),product=products.find(product=>product.id===+item.id);row.className="account-order-item";image.className="account-order-image";image.src=item.image||product?.image||"https://placehold.co/100x100/f4f6f9/172033?text=Product";image.alt=item.name||product?.name||"Ordered product";name.textContent=`${item.name||product?.name||"Product"} Ã— ${item.quantity}`;row.append(image,name);items.append(row)});
+  status.textContent="Sent for shop confirmation";
+  card.append(heading,date,items,status);return card;
+ }));
+}
+function openAccountModal(forOrder=false){
+ const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
+ $("#accountIntro").textContent=forOrder?"Add your full name, phone number and delivery location to continue to WhatsApp.":"Enter your details to save your shopping information on this device.";
+ $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
+ renderAccountOrders();showModal("accountModal");
+}
+ function saveOrderAndContact(items,c,clearCartAfter=false){
+ c={...c,phone:normalizeKenyanPhone(c.phone)};
+ if(!c.phone){toast("Enter a valid Kenyan mobile number before ordering");openAccountModal(true);return}
+ localStorage.setItem("roblehCustomer",JSON.stringify(c));
+ const total=items.some(item=>item.price==null)?null:items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+ const order={id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,createdAt:new Date().toISOString(),customer:{...c},items:items.map(item=>({...item})),total,status:"Awaiting shop confirmation"};
+ let orders=[];try{orders=JSON.parse(localStorage.getItem("roblehOrders")||"[]");if(!Array.isArray(orders))orders=[]}catch{}
+ orders.push(order);localStorage.setItem("roblehOrders",JSON.stringify(orders));renderAccountOrders();
+ const lines=items.map(item=>
+  `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`
+ );
+ if(clearCartAfter){cart={};saveCart()}
+ sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location: ${c.location}\n\nOrder details:\n${lines.join("\n")}\n\nTotal: ${total==null?"Please confirm price(s)":money(total)}\n\nPlease confirm my order and delivery.`);
+}
+function placeOrder(items,clearCartAfter=false){
+ const c=savedCustomer();
+ c.phone=normalizeKenyanPhone(c.phone);
+ if(c.name?.trim()&&c.phone&&c.location?.trim()){saveOrderAndContact(items,c,clearCartAfter);return}
+ pendingOrder={items,clearCartAfter};openAccountModal(true);
+}
+function orderOne(id){const p=products.find(x=>x.id===id);if(!p)return;placeOrder([{id:p.id,name:p.name,quantity:1,price:p.price,image:p.image}])}
+function checkout(){
+ const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){toast("Your cart is empty");return}
+ const items=entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return {id:p.id,name:p.name,quantity:q,price:p.price,image:p.image}});
+ placeOrder(items,true);
+}
+$("#productGrid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-order]"),v=e.target.closest("[data-view]");if(a)add(+a.dataset.add);if(o)orderOne(+o.dataset.order);if(v)showProduct(+v.dataset.view)});
+$("#productModal").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-order]"),v=e.target.closest("[data-view]");if(a)add(+a.dataset.add);if(o)orderOne(+o.dataset.order);if(v)showProduct(+v.dataset.view)});
+$("#noticeModal").addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v)showProduct(+v.dataset.view)});
+$("#cartItems").addEventListener("click",e=>{const q=e.target.closest("[data-qty]"),r=e.target.closest("[data-remove]");if(q){const id=q.dataset.qty;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.change);if(!cart[id])delete cart[id];saveCart()}if(r){delete cart[r.dataset.remove];saveCart()}});
+$("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderCategories();renderProducts();$("#shop").scrollIntoView({behavior:"smooth"});});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim().toLowerCase();renderProducts();$("#shop").scrollIntoView({behavior:"smooth"})});
+let searchRenderTimer;
+$("#searchInput")?.addEventListener("input",e=>{
+ clearTimeout(searchRenderTimer);
+ searchRenderTimer=setTimeout(()=>{searchTerm=e.target.value.trim().toLowerCase();renderProducts()},120);
+});
+$("#sortSelect").addEventListener("change",renderProducts);
+$("#cartBtn").onclick=openCart;$("#overlay").onclick=closePanels;document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closePanels);
+$("#continueBtn").onclick=closePanels;$("#checkoutBtn").onclick=checkout;
+$("#accountBtn").onclick=()=>openAccountModal(false);
+$("#footerAccount").onclick=e=>{e.preventDefault();$("#accountBtn").click()};
+$("#customerPhone").addEventListener("input",e=>e.currentTarget.setCustomValidity(""));
+$("#accountForm").onsubmit=e=>{e.preventDefault();const c=customer(),phone=normalizeKenyanPhone(c.phone),phoneInput=$("#customerPhone");if(!phone){phoneInput.setCustomValidity("Enter a valid Kenyan mobile number, such as 0712 345 678 or +254 712 345 678.");phoneInput.reportValidity();$("#accountStatus").textContent="Please check the phone number. Use a Kenyan mobile number, for example 0712 345 678.";return}phoneInput.setCustomValidity("");c.phone=phone;phoneInput.value=phone;localStorage.setItem("roblehCustomer",JSON.stringify(c));$("#accountStatus").textContent="Details saved on this device.";if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Order request saved to your account")}else{toast("Your details have been saved");closePanels()}};
+$("#noticeBtn").onclick=openNotifications;
+$("#footerContact").onclick=e=>{e.preventDefault();sendWhatsApp("Hello ROBLEH HITECH COMPANY. I would like to make an enquiry.")};
+function rebuildSlides(){
+ slides.splice(0,slides.length,...products.slice(0,6).map(product=>({type:"image",image:product.image,alt:product.name})),...videoAds.map(ad=>({type:"video",video:ad.video,title:ad.title,link:ad.link||""})));
+ const track=$("#heroTrack");
+ track.replaceChildren(...slides.map(slide=>{
+  const media=document.createElement(slide.type==="video"?"video":"img");
+  media.className="hero-slide";
+  if(slide.type==="video"){
+   media.src=slide.video;media.controls=true;media.muted=true;media.loop=true;media.autoplay=true;media.playsInline=true;media.preload="metadata";media.setAttribute("aria-label",slide.title);
+  }else{media.src=slide.image;media.alt=slide.alt;media.loading="eager"}
+  return media;
+ }));
+}
+function safeMediaUrl(value){
+ const source=String(value||"").trim();
+ if(!source||source.startsWith("//"))return "";
+ try{const parsed=new URL(source,location.href);return ["http:","https:"].includes(parsed.protocol)?source:""}catch{return ""}
+}
+function normalizeVideoAds(ads){
+ if(!Array.isArray(ads))return [];
+ return ads.filter(ad=>ad&&typeof ad.title==="string"&&safeMediaUrl(ad.video)).map((ad,index)=>({
+  id:String(ad.id||`ad-${index+1}`),title:ad.title.trim().slice(0,100)||`Video ad ${index+1}`,
+  video:safeMediaUrl(ad.video),link:ad.link?safeMediaUrl(ad.link):""
+ }));
+}
+function savedCatalog(){
+ try{const catalog=JSON.parse(localStorage.getItem(EDITOR_STORAGE_KEY)||"{}");return Array.isArray(catalog)?catalog.filter(product=>product&&typeof product.id==="number"):[]}catch{return []}
+}
+function normalizeCatalog(catalog){
+ return catalog.filter(product=>product&&typeof product.id==="number").map(product=>{
+  const id=Number(product.id);
+  return {...product,id,isNew:isNaN(id)?undefined:id<1000};
+ });
+}
+async function loadVideoAds(){
+ let ads=[];
+ try{ads=JSON.parse(localStorage.getItem(VIDEO_ADS_KEY)||"[]");if(!Array.isArray(ads))ads=[]}catch{}
+ const now=Date.now();
+ return ads.filter(ad=>{
+  if(!ad||typeof ad!=="object")return false;
+  return safeMediaUrl(ad.video)?normalizeVideoAds([ad]).length>0:false;
+ });
+}
+function renderVideoAds(){
+ const list=$("#videoAdList");
+ if(!list)return;
+ list.innerHTML=videoAds.length?videoAds.map(ad=>`<div class="video-ad-row"><span>${ad.title}</span><button type="button" class="outline-btn" data-remove-video="${ad.id}">REMOVE</button></div>`).join(""):"<p class=\"muted\">No custom video ads.</p>";
+}
+function categoryAliases(category){
+ const value=String(category||"").toLowerCase().replace(/\s+/g," ").trim();
+ if(value.includes("speaker"))return "Speakers";
+ if(value.includes("headphone")||value.includes("earphone")||value.includes("airpod")||value.includes("earbud"))return "Headphones";
+ if(value.includes("phone"))return "Phones";
+ if(value.includes("charger")||value.includes("adapter"))return "Charger";
+ if(value.includes("cable")||value.includes("cord"))return "Cables";
+ if(value.includes("watch"))return "Smartwatches";
+ if(value.includes("memory")||value.includes("storage")||value.includes("card"))return "Memory";
+ if(value.includes("ringlight")||value.includes("selfie"))return "Ringlight & Selfie Ringlight";
+ if(value.includes("case")||value.includes("protect"))return "Protecters & Cases";
+ return String(category||"Gadgets");
+}
+function populateProductEditor(){}
+function setMobileMenu(open,fromClose=false){
+ const menu=$("#mobileMenu"),backdrop=$("#menuBackdrop"),toggle=$("#menuToggle");
+ if(!menu||!backdrop||!toggle)return;
+ menu.classList.toggle("open",open);backdrop.classList.toggle("show",open);toggle.setAttribute("aria-expanded",open?"true":"false");menu.setAttribute("aria-hidden",open?"false":"true");
+}
+function setSlide(index){
+ if(!slides.length)return;
+ slideIndex=(index+slides.length)%slides.length;
+ const items=[...document.querySelectorAll("#heroTrack > *")];
+ items.forEach((item,i)=>item.classList.toggle("is-active",i===slideIndex));
+ const dots=[...document.querySelectorAll(".dots button")];
+ dots.forEach((dot,i)=>dot.classList.toggle("active",i===slideIndex));
+}
+function scheduleNextSlide(){
+ clearTimeout(slideAnimationTimer);
+ slideAnimationTimer=setTimeout(()=>setSlide(slideIndex+1),5000);
+}
+const EDITOR_STORAGE_KEY="roblehSavedProducts";
+$("#menuToggle")?.addEventListener("click",()=>setMobileMenu(!$("#mobileMenu")?.classList.contains("open")));
+$("#menuBackdrop")?.addEventListener("click",()=>setMobileMenu(false,true));
+$("#prevSlide")?.addEventListener("click",()=>{setSlide(slideIndex-1);scheduleNextSlide()});
+$("#nextSlide")?.addEventListener("click",()=>{setSlide(slideIndex+1);scheduleNextSlide()});
+const year=$("#year");if(year)year.textContent=new Date().getFullYear();
+loadProductCatalog();
+$("#productModal")?.addEventListener("click",e=>{
+ const prev=e.target.closest("[data-similar-prev]"),next=e.target.closest("[data-similar-next]");
+ if(!prev&&!next)return;
+ const grid=$("#productDetailContent .similar-grid");
+ if(grid)grid.scrollBy({left:(prev?-1:1)*Math.min(240,grid.clientWidth*.8),behavior:"smooth"});
+});
+
