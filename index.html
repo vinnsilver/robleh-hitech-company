@@ -89,11 +89,8 @@
       <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
       <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. It will be sent in +254 format.</small></label>
       <label>Delivery location<input id="customerLocation" required autocomplete="street-address" placeholder="Town / estate"></label>
-      <label>Delivery area<select id="customerDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nearby">Nearby / Nairobi CBD</option><option value="nairobi">Within Nairobi County</option><option value="other">Outside Nairobi</option></select></label>
-      <small id="deliveryFeePreview">Delivery fee: KSh 0</small>
-      <button class="primary-btn full" id="accountSubmit">SAVE DETAILS</button>
-    </form>
-    <p class="small-note" id="accountStatus">Your details and order requests stay in this browser.</p>
+      <button class="primary-btn full" id="accountSubmit">SAVE DETAILS</button></form>
+    <p class="small-note account-status" id="accountStatus" style="display:block;visibility:visible;opacity:1">Your details and order requests stay in this browser.</p>
     <section class="account-orders" aria-labelledby="accountOrdersTitle"><h3 id="accountOrdersTitle">Your order history</h3><div id="accountOrders"><p class="muted">No orders yet.</p></div></section>
   </div>
 
