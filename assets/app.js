@@ -134,22 +134,30 @@ function renderCart(){
  $("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><b>${p.name}</b><small class="cart-item-price">${money(p.price)} each</small><strong class="cart-line-total">${money((p.price||0)*q)}</strong><div class="qty"><button data-qty="${id}" data-change="-1" aria-label="Decrease ${p.name} quantity">−</button><b>${q}</b><button data-qty="${id}" data-change="1" aria-label="Increase ${p.name} quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):'<p class="muted cart-empty-message">Your cart is empty. Add a product to get started.</p>';
 }
 function add(id){cart[id]=(cart[id]||0)+1;saveCart();toast("Added to your cart")}
-function panelsOpen(){return $("#cartDrawer").classList.contains("open")||$("#mobileMenu").classList.contains("open")||[...document.querySelectorAll(".modal")].some(modal=>modal.classList.contains("show"))}
+function panelsOpen(){return $("#cartDrawer")?.classList.contains("open")||$("#mobileMenu")?.classList.contains("open")||[...document.querySelectorAll(".modal")].some(modal=>modal.classList.contains("show"))}
 function pushPanelHistory(){
  if(history.state?.roblehPanel)return;
- const currentState=history.state&&typeof history.state==="object"?history.state:{};
+ const currentState=history.state&&typeof history.state=== "object"?history.state:{};
  history.pushState({...currentState,roblehPanel:true},"",location.href);
 }
 function openCart(){if(!panelsOpen())pushPanelHistory();$("#cartDrawer").classList.add("open");$("#overlay").classList.add("show")}
 function closePanels(fromHistory=false){
- const accountWasOpen=$("#accountModal").classList.contains("show");
- $("#cartDrawer").classList.remove("open");$("#overlay").classList.remove("show");document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));
+ const accountWasOpen=$("#accountModal")?.classList.contains("show");
+ $("#cartDrawer")?.classList.remove("open");$("#overlay")?.classList.remove("show");
+ document.querySelectorAll(".modal").forEach(modal=>modal.classList.remove("show"));
  setMobileMenu(false,true);
  if(accountWasOpen)pendingOrder=null;
  if(!fromHistory&&history.state?.roblehPanel)history.back();
 }
-function showModal(id){const wasOpen=panelsOpen();closePanels(true);if(!wasOpen)pushPanelHistory();$("#"+id).classList.add("show");$("#overlay").classList.add("show")}
+function showModal(id){
+ const wasOpen=panelsOpen();
+ closePanels(true);
+ if(!wasOpen)pushPanelHistory();
+ $("#"+id)?.classList.add("show");
+ $("#overlay")?.classList.add("show");
+}
 window.addEventListener("popstate",()=>closePanels(true));
+window.addEventListener("keydown",event=>{if(event.key=== "Escape"&&panelsOpen())closePanels()});
 function showProduct(id){
  const product=products.find(item=>item.id===id);
  if(!product)return;
@@ -387,7 +395,9 @@ function populateProductEditor(){}
 function setMobileMenu(open,fromClose=false){
  const menu=$("#mobileMenu"),backdrop=$("#menuBackdrop"),toggle=$("#menuToggle");
  if(!menu||!backdrop||!toggle)return;
+ if(open&&!menu.classList.contains("open")&&!panelsOpen())pushPanelHistory();
  menu.classList.toggle("open",open);backdrop.classList.toggle("show",open);toggle.setAttribute("aria-expanded",open?"true":"false");menu.setAttribute("aria-hidden",open?"false":"true");
+ if(open)backdrop.classList.add("show");
 }
 function setSlide(index){
  if(!slides.length)return;
@@ -402,8 +412,12 @@ function scheduleNextSlide(){
  slideAnimationTimer=setTimeout(()=>setSlide(slideIndex+1),5000);
 }
 const EDITOR_STORAGE_KEY="roblehSavedProducts";
-$("#menuToggle")?.addEventListener("click",()=>setMobileMenu(!$("#mobileMenu")?.classList.contains("open")));
-$("#menuBackdrop")?.addEventListener("click",()=>setMobileMenu(false,true));
+$("#menuToggle")?.addEventListener("click",()=>{
+ const open=!$("#mobileMenu")?.classList.contains("open");
+ if(open)setMobileMenu(true);else closePanels();
+});
+$("#menuBackdrop")?.addEventListener("click",()=>closePanels());
+$("#menuClose")?.addEventListener("click",()=>closePanels());
 $("#prevSlide")?.addEventListener("click",()=>{setSlide(slideIndex-1);scheduleNextSlide()});
 $("#nextSlide")?.addEventListener("click",()=>{setSlide(slideIndex+1);scheduleNextSlide()});
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
