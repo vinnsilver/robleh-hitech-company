@@ -84,13 +84,13 @@
 
   <div class="modal account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-head"><div><span class="eyebrow">WELCOME</span><h2 id="accountTitle">My Account</h2></div><button class="close-btn" data-close aria-label="Close account">×</button></div>
-    <p class="muted" id="accountIntro">Enter your details to save your shopping information on this device.</p>
+    <p class="muted account-intro" id="accountIntro">Enter your details to save your shopping information on this device.</p>
     <form id="accountForm" class="form-stack">
       <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
       <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. It will be sent in +254 format.</small></label>
       <label>Delivery location<input id="customerLocation" required autocomplete="street-address" placeholder="Town / estate"></label>
       <label>Delivery area<select id="customerDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nearby">Nearby / Nairobi CBD</option><option value="nairobi">Within Nairobi County</option><option value="other">Outside Nairobi</option></select></label>
-      <label>Distance from shop (km)<input id="customerDistance" type="number" min="0" max="1000" step="1" required placeholder="Example: 8"><small id="deliveryFeePreview">Delivery fee: KSh 0</small></label>
+      <small id="deliveryFeePreview">Delivery fee: KSh 0</small>
       <button class="primary-btn full" id="accountSubmit">SAVE DETAILS</button>
     </form>
     <p class="small-note" id="accountStatus">Your details and order requests stay in this browser.</p>

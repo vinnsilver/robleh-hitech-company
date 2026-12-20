@@ -187,3 +187,4 @@
     }
 }
 .account-order-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8fafc}.account-order-summary div{display:flex;flex-direction:column;gap:3px}.account-order-summary b{color:#64748b;font-size:10px;text-transform:uppercase}.account-order-summary strong{color:#172033;font-size:13px}
+.account-intro{display:block!important;visibility:visible!important;opacity:1!important;margin:10px 0 0;color:#475569!important;font-size:13px!important;line-height:1.6}

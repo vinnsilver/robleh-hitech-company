@@ -231,7 +231,7 @@ function normalizeKenyanPhone(value){
  else if(digits.length===9&&/^[17]/.test(digits))digits=`254${digits}`;
  return /^254[17]\d{8}$/.test(digits)?`+${digits}`:"";
 }
-function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim(),deliveryArea:$("#customerDeliveryArea")?.value||"",distance:Math.max(0,Number($("#customerDistance")?.value)||0)}}
+function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim(),deliveryArea:$("#customerDeliveryArea")?.value||""}}
 function savedCustomer(){try{return JSON.parse(localStorage.getItem("roblehCustomer")||"{}")}catch{return {}}}
 function sendWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(url,"_blank","noopener");}
 function renderAccountOrders(){
@@ -255,24 +255,24 @@ function renderAccountOrders(){
 }
 function openAccountModal(forOrder=false){
  const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
- $("#customerDeliveryArea").value=c.deliveryArea||"";$("#customerDistance").value=c.distance??"";
- $("#accountIntro").textContent=forOrder?"Add your full name, phone number, delivery location and distance to continue to WhatsApp.":"Enter your details to save your shopping information on this device.";
+ $("#customerDeliveryArea").value=c.deliveryArea||"";
+ $("#accountIntro").textContent="Enter your details to save your shopping information on this device.";
+ $("#accountIntro").style.display="block";
  $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
  updateDeliveryFeePreview();renderAccountOrders();showModal("accountModal");
 }
 function updateDeliveryFeePreview(){
  const area=$("#customerDeliveryArea")?.value||"";
- const distance=Math.max(0,Number($("#customerDistance")?.value)||0);
  const preview=$("#deliveryFeePreview");
- if(preview)preview.textContent=`Delivery fee: ${area?money(calculateDeliveryFee(area,distance)):"Choose area and distance"}`;
+ if(preview)preview.textContent=`Delivery fee: ${area?money(calculateDeliveryFee(area)):"Choose delivery area"}`;
 }
  function saveOrderAndContact(items,c,clearCartAfter=false){
  c={...c,phone:normalizeKenyanPhone(c.phone)};
  if(!c.phone){toast("Enter a valid Kenyan mobile number before ordering");openAccountModal(true);return}
- if(!c.location?.trim()||!c.deliveryArea||!Number.isFinite(Number(c.distance))){toast("Add your delivery location, area and distance");openAccountModal(true);return}
+ if(!c.location?.trim()||!c.deliveryArea){toast("Add your delivery location and delivery area");openAccountModal(true);return}
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
  const itemsTotal=items.some(item=>item.price==null)?null:items.reduce((sum,item)=>sum+item.price*item.quantity,0);
- const deliveryFee=calculateDeliveryFee(c.deliveryArea,c.distance);
+ const deliveryFee=calculateDeliveryFee(c.deliveryArea);
  const total=itemsTotal==null?null:itemsTotal+deliveryFee;
  const itemCount=items.reduce((sum,item)=>sum+item.quantity,0);
  const order={id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,createdAt:new Date().toISOString(),customer:{...c},items:items.map(item=>({...item})),itemCount,deliveryFee,subtotal:itemsTotal,total,status:"Awaiting shop confirmation"};
@@ -281,12 +281,12 @@ function updateDeliveryFeePreview(){
  const lines=items.map(item=>
   `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`);
  if(clearCartAfter){cart={};saveCart()}
- sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location: ${c.location}\nDelivery area: ${c.deliveryArea}\nDistance: ${c.distance} km\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm my order and delivery.`);
+ sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm my order and delivery.`);
 }
 function placeOrder(items,clearCartAfter=false){
  const c=savedCustomer();
  c.phone=normalizeKenyanPhone(c.phone);
- if(c.name?.trim()&&c.phone&&c.location?.trim()&&c.deliveryArea&&Number.isFinite(Number(c.distance))){saveOrderAndContact(items,c,clearCartAfter);return}
+ if(c.name?.trim()&&c.phone&&c.location?.trim()&&c.deliveryArea){saveOrderAndContact(items,c,clearCartAfter);return}
  pendingOrder={items,clearCartAfter};openAccountModal(true);
 }
 function orderOne(id){const p=products.find(x=>x.id===id);if(!p)return;placeOrder([{id:p.id,name:p.name,quantity:1,price:p.price,image:p.image}])}
@@ -314,15 +314,13 @@ $("#footerAccount").onclick=e=>{e.preventDefault();$("#accountBtn").click()};
 $("#customerPhone").addEventListener("input",e=>e.currentTarget.setCustomValidity(""));
 $("#accountForm").onsubmit=e=>{
  e.preventDefault();
- const c=customer(),phone=normalizeKenyanPhone(c.phone),phoneInput=$("#customerPhone"),areaInput=$("#customerDeliveryArea"),distanceInput=$("#customerDistance");
+ const c=customer(),phone=normalizeKenyanPhone(c.phone),phoneInput=$("#customerPhone"),areaInput=$("#customerDeliveryArea");
  if(!phone){phoneInput.setCustomValidity("Enter a valid Kenyan mobile number, such as 0712 345 678 or +254 712 345 678.");phoneInput.reportValidity();$("#accountStatus").textContent="Please check the phone number.";return}
  phoneInput.setCustomValidity("");
  if(!c.location){$("#customerLocation").reportValidity();return}
  if(!c.deliveryArea){areaInput.setCustomValidity("Choose a delivery area.");areaInput.reportValidity();return}
  areaInput.setCustomValidity("");
- if(!Number.isFinite(c.distance)||c.distance<0){distanceInput.setCustomValidity("Enter the distance from the shop.");distanceInput.reportValidity();return}
- distanceInput.setCustomValidity("");
- c.phone=phone;$("#customerPhone").value=phone;localStorage.setItem("roblehCustomer",JSON.stringify(c));$("#accountStatus").textContent=`Details saved. Estimated delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,c.distance))}.`;
+ c.phone=phone;$("#customerPhone").value=phone;localStorage.setItem("roblehCustomer",JSON.stringify(c));$("#accountStatus").textContent=`Details saved. Estimated delivery fee: ${money(calculateDeliveryFee(c.deliveryArea))}.`;
  if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Order request saved to your account")}
  else{toast("Your details have been saved");closePanels()}
 };
@@ -422,16 +420,7 @@ $("#productModal")?.addEventListener("click",e=>{
 $("#termsBtn")?.addEventListener("click",()=>showModal("termsModal"));
 $("#footerTerms")?.addEventListener("click",e=>{e.preventDefault();showModal("termsModal")});
 const DELIVERY_AREA_FEES={pickup:0,nearby:200,nairobi:350,other:800};
-function calculateDeliveryFee(area,distance){
- if(area=== "pickup")return 0;
- const base=DELIVERY_AREA_FEES[area]??800;
- const km=Math.max(0,Number(distance)||0);
- const extraKm=Math.max(0,km-(area=== "nearby"?3:5));
- const distanceStep=area=== "other"?10:5;
- const distanceFee=Math.ceil(extraKm/distanceStep)*(area=== "other"?100:50);
- return area=== "other"?Math.min(3000,base+distanceFee):Math.min(1500,base+distanceFee);
-}
+function calculateDeliveryFee(area){return DELIVERY_AREA_FEES[area]??800}
 $("#customerDeliveryArea")?.addEventListener("change",updateDeliveryFeePreview);
-$("#customerDistance")?.addEventListener("input",updateDeliveryFeePreview);
 //# sourceMappingURL=app.js.map
 
