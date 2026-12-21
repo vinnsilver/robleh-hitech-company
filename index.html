@@ -87,6 +87,11 @@
   <div class="modal account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-head"><div><span class="eyebrow">WELCOME</span><h2 id="accountTitle">My Account</h2></div><button class="close-btn" data-close aria-label="Close account">×</button></div>
     <p class="muted account-intro" id="accountIntro">Enter your details to save your shopping information on this device.</p>
+    <div class="checkout-guide" id="checkoutGuide" aria-label="Checkout steps">
+      <div class="checkout-step active" data-guide-step="details"><span>1</span><b>Your details</b></div>
+      <div class="checkout-step" data-guide-step="location"><span>2</span><b>Location &amp; area</b></div>
+      <div class="checkout-step" data-guide-step="whatsapp"><span>3</span><b>Continue to WhatsApp</b></div>
+    </div>
     <form id="accountForm" class="form-stack">
       <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
       <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. It will be sent in +254 format.</small></label>

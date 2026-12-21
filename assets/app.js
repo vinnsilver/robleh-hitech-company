@@ -257,7 +257,13 @@ function calculateDeliveryFee(area,items=null){
  let tier="low";
  if(hasExpensiveItem||subtotal>=3000||itemCount>=5)tier="high";
  else if(subtotal>=1000||itemCount>=2)tier="medium";
- return rates[tier];
+ let fee=rates[tier];
+ if(hasKnownPrice&&subtotal>0){
+  const safeMaximum=Math.max(0,Math.floor(subtotal*0.30));
+  fee=Math.min(fee,safeMaximum);
+  if(fee>subtotal)fee=Math.max(0,subtotal-1);
+ }
+ return fee;
 }
 function updateDeliveryFeePreview(){
  const area=$("#customerDeliveryArea")?.value||"";
@@ -294,7 +300,7 @@ function openAccountModal(forOrder=false){
  $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Please enter your details and choose a delivery area.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFromLocation(true);
- updateDeliveryFeePreview();renderAccountOrders();showModal("accountModal");
+ updateDeliveryFeePreview();updateCheckoutGuide();renderAccountOrders();showModal("accountModal");
 }
 function saveOrderAndContact(items,c,clearCartAfter=false){
  c={...c,phone:normalizeKenyanPhone(c.phone)};
@@ -486,14 +492,6 @@ function updateDeliveryFromLocation(force=false){
  }
  updateDeliveryFeePreview();
 }
-function setDetectedLocation(location,area,coords=null){
- $("#customerLocation").value=location;
- $("#customerDeliveryArea").value=area;
- $("#locationStatus").textContent=`Location detected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Delivery area unknown"}`;
- if(coords)window.roblehUserLocation=coords;
- updateDeliveryFeePreview();
- updateGoogleMapOrigins(coords);
-}
 async function detectCurrentLocation(){
  if(!navigator.geolocation){$("#locationStatus").textContent="Location detection is not supported by this device.";return}
  $("#locationStatus").textContent="Detecting your location…";
@@ -531,4 +529,16 @@ function updateGoogleMapOrigins(coords=null){
   link.href=`https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent("Luthuli Complex, Nairobi Town, Kenya")}&travelmode=driving`;
  });
 }
+function updateCheckoutGuide(){
+ const steps=[...document.querySelectorAll(".checkout-step")];
+ if(!steps.length)return;
+ const details=Boolean($("#customerName")?.value.trim()&&normalizeKenyanPhone($("#customerPhone")?.value));
+ const location=Boolean($("#customerLocation")?.value.trim()&&$("#customerDeliveryArea")?.value);
+ steps.forEach(step=>step.classList.remove("active","complete"));
+ if(location){steps[0].classList.add("complete");steps[1].classList.add("complete");steps[2].classList.add("active")}
+ else if(details){steps[0].classList.add("complete");steps[1].classList.add("active")}
+ else{steps[0].classList.add("active")}
+}
+["#customerName","#customerPhone","#customerLocation","#customerDeliveryArea"].forEach(selector=>$(selector)?.addEventListener("input",updateCheckoutGuide));
+$("#customerDeliveryArea")?.addEventListener("change",updateCheckoutGuide);
 
