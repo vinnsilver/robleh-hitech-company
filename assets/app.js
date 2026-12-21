@@ -294,10 +294,11 @@ function renderAccountOrders(){
 function openAccountModal(forOrder=false){
  const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
  $("#customerDeliveryArea").value=c.deliveryArea||"";
- $("#accountIntro").textContent=forOrder?"Confirm your delivery area and details before opening WhatsApp.":"Enter your details to save your shopping information on this device.";
+ $("#accountIntro").textContent=forOrder?"Use your current location before opening WhatsApp.":"Use your current location to save your delivery details.";
  $("#accountIntro").style.display="block";
- $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
- $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Please enter your details and choose a delivery area.";
+ if($("#detectLocationBtn")&&forOrder)$("#detectLocationBtn").textContent="⌖ USE LOCATION & CONTINUE";
+ else if($("#detectLocationBtn") )$("#detectLocationBtn").textContent="⌖ USE MY CURRENT LOCATION";
+ $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Tap the location button to detect your area and fee.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFromLocation(true);
  updateDeliveryFeePreview();updateCheckoutGuide();renderAccountOrders();showModal("accountModal");
@@ -349,18 +350,13 @@ $("#footerAccount").onclick=e=>{e.preventDefault();$("#accountBtn").click()};
 $("#customerPhone").addEventListener("input",e=>e.currentTarget.setCustomValidity(""));
 $("#accountForm").onsubmit=e=>{
  e.preventDefault();
- const c=customer(),phone=normalizeKenyanPhone(c.phone),phoneInput=$("#customerPhone"),areaInput=$("#customerDeliveryArea");
- if(!phone){phoneInput.setCustomValidity("Enter a valid Kenyan mobile number, such as 0712 345 678 or +254 712 345 678.");phoneInput.reportValidity();$("#accountStatus").textContent="Please check the phone number.";return}
+ const phoneInput=$("#customerPhone");
+ if(!normalizeKenyanPhone($("#customerPhone")?.value)){
+  phoneInput.setCustomValidity("Enter a valid Kenyan mobile number.");phoneInput.reportValidity();
+  $("#accountStatus").textContent="Please enter your name and Kenyan phone number.";return
+ }
  phoneInput.setCustomValidity("");
- if(!c.location){$("#customerLocation").reportValidity();return}
- if(!c.deliveryArea){areaInput.setCustomValidity("Choose a delivery area.");areaInput.reportValidity();return}
- areaInput.setCustomValidity("");
- c.phone=phone;$("#customerPhone").value=phone;localStorage.setItem("roblehCustomer",JSON.stringify(c));
- $("#accountStatus").className="small-note account-status account-status-success";
- $("#accountStatus").textContent=`✓ Details saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`;
- $("#accountStatus").style.display="block";$("#accountStatus").style.visibility="visible";$("#accountStatus").style.opacity="1";
- if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Order request saved to your account")}
- else toast("Your details have been saved");
+ detectCurrentLocation();
 };
 $("#customerDeliveryArea")?.addEventListener("change",updateDeliveryFeePreview);
 $("#customerLocation")?.addEventListener("input",()=>{updateDeliveryFromLocation(false);const area=$("#customerDeliveryArea")?.value;if(area)$("#locationStatus").textContent=`Delivery area changed automatically: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Unknown"}`});
@@ -541,4 +537,21 @@ function updateCheckoutGuide(){
 }
 ["#customerName","#customerPhone","#customerLocation","#customerDeliveryArea"].forEach(selector=>$(selector)?.addEventListener("input",updateCheckoutGuide));
 $("#customerDeliveryArea")?.addEventListener("change",updateCheckoutGuide);
+function setDetectedLocation(location,area,coords=null){
+ $("#customerLocation").value=location;
+ $("#customerDeliveryArea").value=area;
+ $("#locationStatus").textContent=`Location detected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Delivery area unknown"}`;
+ if(coords)window.roblehUserLocation=coords;
+ updateDeliveryFeePreview();
+ updateGoogleMapOrigins(coords);
+ updateCheckoutGuide();
+ const c=customer(),phone=normalizeKenyanPhone(c.phone);
+ if(!c.name||!phone){$("#accountStatus").textContent="Location detected. Enter your name and Kenyan phone number.";if(!c.name)$("#customerName")?.focus();else $("#customerPhone")?.focus();return}
+ c.phone=phone;$("#customerPhone").value=phone;c.location=location;c.deliveryArea=area;
+ localStorage.setItem("roblehCustomer",JSON.stringify(c));
+ $("#accountStatus").className="small-note account-status account-status-success";
+ $("#accountStatus").textContent=`✓ Location saved. Delivery fee: ${money(calculateDeliveryFee(area,pendingOrder?.items))}.`;
+ if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Location saved — opening WhatsApp")}
+ else{toast("Your location has been saved");closePanels()}
+}
 
