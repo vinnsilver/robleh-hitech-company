@@ -322,6 +322,10 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
 }
 function placeOrder(items,clearCartAfter=false){
  const c=savedCustomer();c.phone=normalizeKenyanPhone(c.phone);
+ if(c.name?.trim()&&c.phone&&c.location?.trim()&&c.deliveryArea){
+  saveOrderAndContact(items,c,clearCartAfter);
+  return;
+ }
  pendingOrder={items,clearCartAfter};
  openAccountModal(true);
 }
