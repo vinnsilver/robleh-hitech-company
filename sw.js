@@ -1,4 +1,4 @@
-const CACHE_NAME = "robleh-hitech-v4";
+const CACHE_NAME = "robleh-hitech-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -293,6 +293,7 @@ function openAccountModal(forOrder=false){
  $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
  $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Please enter your details and choose a delivery area.";
  $("#accountStatus").className="small-note account-status";
+ updateDeliveryFromLocation(true);
  updateDeliveryFeePreview();renderAccountOrders();showModal("accountModal");
 }
 function saveOrderAndContact(items,c,clearCartAfter=false){
@@ -356,6 +357,8 @@ $("#accountForm").onsubmit=e=>{
  else toast("Your details have been saved");
 };
 $("#customerDeliveryArea")?.addEventListener("change",updateDeliveryFeePreview);
+$("#customerLocation")?.addEventListener("input",()=>{updateDeliveryFromLocation(false);const area=$("#customerDeliveryArea")?.value;if(area)$("#locationStatus").textContent=`Delivery area changed automatically: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Unknown"}`});
+$("#detectLocationBtn")?.addEventListener("click",detectCurrentLocation);
 function rebuildSlides(){
  slides.splice(0,slides.length,...products.slice(0,6).map(product=>({type:"image",image:product.image,alt:product.name})),...videoAds.map(ad=>({type:"video",video:ad.video,title:ad.title,link:ad.link||""})));
  const track=$("#heroTrack");
@@ -461,4 +464,71 @@ if("serviceWorker" in navigator){
  });
 }
 $("#noticeBtn")?.addEventListener("click",openNotifications);
+function inferDeliveryArea(location){
+ const text=String(location||"").toLowerCase();
+ if(!text.trim())return "";
+ if(/nairobi|nairobi county|cbd|westlands|karen|kileleshwa|ruiru|kasarani|embakasi|langata|lang'ata/.test(text))return "nairobi";
+ if(/kenya|mombasa|kisumu|nakuru|eldoret|kakamega|machakos|kiambu|thika|nyeri|malindi|kajiado/.test(text))return "kenya";
+ if(/[0-9]+(?:\.[0-9]+)?\s*,\s*-?[0-9]+(?:\.[0-9]+)?/.test(text)){
+  const [lat,lng]=text.match(/-?[0-9]+(?:\.[0-9]+)?/g).slice(0,2).map(Number);
+  if(lat>=-1.45&&lat<=-1.20&&lng>=36.65&&lng<=37.10)return "nairobi";
+  if(lat>=-4.70&&lat<=5.00&&lng>=33.80&&lng<=42.00)return "kenya";
+ }
+ return "international";
+}
+function updateDeliveryFromLocation(force=false){
+ const location=$("#customerLocation")?.value||"";
+ const areaSelect=$("#customerDeliveryArea");
+ if(!areaSelect||!location.trim())return;
+ const detected=inferDeliveryArea(location);
+ if(force||!areaSelect.value||detected!=="international"||areaSelect.value==="international"){
+  areaSelect.value=detected;
+ }
+ updateDeliveryFeePreview();
+}
+function setDetectedLocation(location,area,coords=null){
+ $("#customerLocation").value=location;
+ $("#customerDeliveryArea").value=area;
+ $("#locationStatus").textContent=`Location detected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Delivery area unknown"}`;
+ if(coords)window.roblehUserLocation=coords;
+ updateDeliveryFeePreview();
+ updateGoogleMapOrigins(coords);
+}
+async function detectCurrentLocation(){
+ if(!navigator.geolocation){$("#locationStatus").textContent="Location detection is not supported by this device.";return}
+ $("#locationStatus").textContent="Detecting your location…";
+ navigator.geolocation.getCurrentPosition(async position=>{
+  const coords={lat:position.coords.latitude,lng:position.coords.longitude};
+  let location=`${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
+  let area="international";
+  if(coords.lat>=-1.45&&coords.lat<=-1.20&&coords.lng>=36.65&&coords.lng<=37.10)area="nairobi";
+  else if(coords.lat>=-4.70&&coords.lat<=5.00&&coords.lng>=33.80&&coords.lng<=42.00)area="kenya";
+  try{
+   const response=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${coords.lat}&lon=${coords.lng}`,{headers:{"Accept":"application/json","Accept-Language":"en"}});
+   if(response.ok){
+    const data=await response.json();
+    if(data.address){
+     const address=data.address;
+     const city=address.city||address.town||address.village||address.county||address.state||"";
+     const region=address.state||address.county||"";
+     location=[address.suburb||address.neighbourhood||address.village||address.town||address.city,region,address.country].filter(Boolean).join(" , ");
+     const country=String(address.country||"").toLowerCase();
+     const county=String(address.county||address.state||"").toLowerCase();
+     if(country.includes("kenya")&&(county.includes("nairobi")||String(city).toLowerCase().includes("nairobi")||area==="nairobi"))area="nairobi";
+     else if(country.includes("kenya")&&area==="kenya")area="kenya";
+     else if(!country.includes("kenya"))area="international";
+    }
+   }
+  }catch(error){console.warn("Address lookup unavailable; using coordinates.",error)}
+  setDetectedLocation(location,area,coords);
+ },error=>{
+  $("#locationStatus").textContent=error.code===1?"Location permission denied. Enter your location manually.":"Could not detect location. Enter it manually.";
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
+}
+function updateGoogleMapOrigins(coords=null){
+ const originParam=coords?`&origin=${encodeURIComponent(`${coords.lat},${coords.lng}`)}`:"";
+ document.querySelectorAll('.shop-location,.mobile-menu-links a[href*="google.com/maps/dir/"]').forEach(link=>{
+  link.href=`https://www.google.com/maps/dir/?api=1${originParam}&destination=${encodeURIComponent("Luthuli Complex, Nairobi Town, Kenya")}&travelmode=driving`;
+ });
+}
 
