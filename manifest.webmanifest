@@ -1,0 +1,18 @@
+{
+  "name": "ROBLEH HITECH COMPANY",
+  "short_name": "ROBLEH HITECH",
+  "description": "Electronic accessories and gadgets shop",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041033",
+  "theme_color": "#24f908",
+  "icons": [
+    {
+      "src": "assets/images/logo/roblehlogo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
