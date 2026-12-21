@@ -240,12 +240,29 @@ function normalizeKenyanPhone(value){
  return /^254[17]\d{8}$/.test(digits)?`+${digits}`:"";
 }
 function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim(),deliveryArea:$("#customerDeliveryArea")?.value||""}}
-const DELIVERY_AREA_FEES={pickup:0,nairobi:350,kenya:800,international:2500};
-function calculateDeliveryFee(area){return DELIVERY_AREA_FEES[area]??0}
+const DELIVERY_AREA_FEES={
+ pickup:{low:0,medium:0,high:0},
+ nairobi:{low:150,medium:300,high:450},
+ kenya:{low:500,medium:850,high:1200},
+ international:{low:1800,medium:2500,high:3500}
+};
+function calculateDeliveryFee(area,items=null){
+ const rates=DELIVERY_AREA_FEES[area];
+ if(!rates)return 0;
+ if(!Array.isArray(items)||!items.length)return rates.medium;
+ const itemCount=items.reduce((sum,item)=>sum+Number(item.quantity||1),0);
+ const hasKnownPrice=items.every(item=>item.price!=null);
+ const subtotal=hasKnownPrice?items.reduce((sum,item)=>sum+Number(item.price||0)*Number(item.quantity||1),0):0;
+ const hasExpensiveItem=items.some(item=>item.price!=null&&Number(item.price)>=5000);
+ let tier="low";
+ if(hasExpensiveItem||subtotal>=3000||itemCount>=5)tier="high";
+ else if(subtotal>=1000||itemCount>=2)tier="medium";
+ return rates[tier];
+}
 function updateDeliveryFeePreview(){
  const area=$("#customerDeliveryArea")?.value||"";
  const preview=$("#deliveryFeePreview");
- if(preview)preview.textContent=area?`Delivery fee: ${money(calculateDeliveryFee(area))}`:"Delivery fee: Choose delivery area";
+ if(preview)preview.textContent=area?`Delivery fee: ${money(calculateDeliveryFee(area,pendingOrder?.items))}`:"Delivery fee: Choose delivery area";
 }
 function savedCustomer(){try{return JSON.parse(localStorage.getItem("roblehCustomer")||"{}")}catch{return {}}}
 function sendWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(url,"_blank","noopener");}
@@ -274,7 +291,7 @@ function openAccountModal(forOrder=false){
  $("#accountIntro").textContent=forOrder?"Confirm your delivery area and details before opening WhatsApp.":"Enter your details to save your shopping information on this device.";
  $("#accountIntro").style.display="block";
  $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
- $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea))}.`:"Please enter your details and choose a delivery area.";
+ $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Please enter your details and choose a delivery area.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFeePreview();renderAccountOrders();showModal("accountModal");
 }
@@ -284,7 +301,7 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
  if(!c.location?.trim()||!c.deliveryArea){toast("Add your delivery location and delivery area");openAccountModal(true);return}
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
  const itemsTotal=items.some(item=>item.price==null)?null:items.reduce((sum,item)=>sum+item.price*item.quantity,0);
- const deliveryFee=calculateDeliveryFee(c.deliveryArea);
+ const deliveryFee=calculateDeliveryFee(c.deliveryArea,items);
  const total=itemsTotal==null?null:itemsTotal+deliveryFee;
  const itemCount=items.reduce((sum,item)=>sum+item.quantity,0);
  const order={id:`${Date.now()}-${Math.random().toString(36).slice(2,8)}`,createdAt:new Date().toISOString(),customer:{...c},items:items.map(item=>({...item})),itemCount,deliveryFee,subtotal:itemsTotal,total,status:"Awaiting shop confirmation"};
@@ -333,7 +350,7 @@ $("#accountForm").onsubmit=e=>{
  areaInput.setCustomValidity("");
  c.phone=phone;$("#customerPhone").value=phone;localStorage.setItem("roblehCustomer",JSON.stringify(c));
  $("#accountStatus").className="small-note account-status account-status-success";
- $("#accountStatus").textContent=`✓ Details saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea))}.`;
+ $("#accountStatus").textContent=`✓ Details saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`;
  $("#accountStatus").style.display="block";$("#accountStatus").style.visibility="visible";$("#accountStatus").style.opacity="1";
  if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Order request saved to your account")}
  else toast("Your details have been saved");
