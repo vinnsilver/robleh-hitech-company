@@ -271,10 +271,10 @@ function renderAccountOrders(){
 function openAccountModal(forOrder=false){
  const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
  $("#customerDeliveryArea").value=c.deliveryArea||"";
- $("#accountIntro").textContent="Enter your details to save your shopping information on this device.";
+ $("#accountIntro").textContent=forOrder?"Confirm your delivery area and details before opening WhatsApp.":"Enter your details to save your shopping information on this device.";
  $("#accountIntro").style.display="block";
  $("#accountSubmit").textContent=forOrder?"SAVE DETAILS & CONTINUE":"SAVE DETAILS";
- $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea))}.`:"Your details and order requests stay in this browser.";
+ $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea))}.`:"Please enter your details and choose a delivery area.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFeePreview();renderAccountOrders();showModal("accountModal");
 }
@@ -297,8 +297,8 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
 }
 function placeOrder(items,clearCartAfter=false){
  const c=savedCustomer();c.phone=normalizeKenyanPhone(c.phone);
- if(c.name?.trim()&&c.phone&&c.location?.trim()&&c.deliveryArea){saveOrderAndContact(items,c,clearCartAfter);return}
- pendingOrder={items,clearCartAfter};openAccountModal(true);
+ pendingOrder={items,clearCartAfter};
+ openAccountModal(true);
 }
 function orderOne(id){const p=products.find(x=>x.id===id);if(!p)return;placeOrder([{id:p.id,name:p.name,quantity:1,price:p.price,image:p.image}])}
 function checkout(){
