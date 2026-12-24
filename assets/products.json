@@ -1259,5 +1259,15 @@
         "tag":"",
         "image": "assets/images/product/shopping (17).webp",
         "description": "The xb450 headphones are a pair of high-quality wireless headphones designed for superior sound performance and comfort. With their sleek design and advanced features, they provide an immersive audio experience for music lovers and professionals alike."
+    },
+    {
+        "id":166,
+        "name":"35wad full charger ",
+        "category":"charger",
+        "price":500,
+        "old":0,
+        "tag":"",
+        "image": "assets/images/product/1 (2).jpg",
+        "description": "The 35wad full charger is a high-performance charging solution designed to provide fast and efficient power delivery for your devices. With its advanced technology and durable construction, it ensures reliable charging for all your USB-powered gadgets."
     }
 ]
