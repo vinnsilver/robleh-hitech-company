@@ -14,7 +14,7 @@ let videoAds=[];
 
 async function loadProductCatalog(){
   try{
-    const response=await fetch(`assets/products.json?v=${Date.now()}`,{cache:"no-store"});
+    const response=await fetch("assets/products.json");
     if(!response.ok)throw new Error("Could not load products.json");
     const published=normalizeCatalog(await response.json())||[];
     const saved=savedCatalog();
@@ -92,6 +92,26 @@ let activeCategory="All", searchTerm="", slideIndex=0, slideAnimationTimer, last
 const $=s=>document.querySelector(s), money=n=>"KSh "+Number(n).toLocaleString("en-KE");
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400)}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+function productImageSource(image){
+ const source=String(image||"");
+ if(!source.startsWith("assets/images/product/")||/\.webp(?:[?#]|$)/i.test(source))return source;
+ return source.replace(/^(assets\/images\/product\/)(.+)$/i,"$1optimized/$2.webp");
+}
+function productImageAttributes(image){
+ const source=String(image||""),optimized=productImageSource(source);
+ return optimized===source?"":`data-fallback="${escapeHTML(source)}" onerror="this.onerror=null;this.src=this.dataset.fallback"`;
+}
+function setProductImage(element,image){
+ const source=String(image||""),optimized=productImageSource(source);
+ if(optimized!==source)element.onerror=()=>{element.onerror=null;element.src=source};
+ element.src=optimized;
+}
+function upgradeProductImages(container){
+ container.querySelectorAll('img[src^="assets/images/product/"]').forEach(image=>{
+  const source=image.getAttribute("src");
+  setProductImage(image,source);
+ });
+}
 function productDescription(product){
  const description=String(product.description||"").trim();
  if(description)return description;
@@ -117,7 +137,7 @@ function renderProducts(){
 function renderProductCards(list){
   const fragment=document.createDocumentFragment();
   const template=document.createElement("template");
-  template.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><button class="product-photo-btn" data-view="${p.id}" type="button" aria-label="View ${p.name} details"><img src="${p.image}" alt="${p.name}" loading="lazy" decoding="async" width="300" height="300"></button></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><p class="product-description">${escapeHTML(productDescription(p))}</p><div class="price-row"><span class="price">${p.price==null?"Contact for price":money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div><div class="product-actions">${p.price==null?`<button class="wa-btn" data-order="${p.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${p.id}">ADD TO CART</button><button class="wa-btn" data-order="${p.id}">WHATSAPP</button>`}</div></div></article>`).join("");
+  template.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><button class="product-photo-btn" data-view="${p.id}" type="button" aria-label="View ${escapeHTML(p.name)} details"><img src="${escapeHTML(productImageSource(p.image))}" ${productImageAttributes(p.image)} alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" width="300" height="300"></button></div><div class="product-info"><span class="product-category">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><p class="product-description">${escapeHTML(productDescription(p))}</p><div class="price-row"><span class="price">${p.price==null?"Contact for price":money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div><div class="product-actions">${p.price==null?`<button class="wa-btn" data-order="${p.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${p.id}">ADD TO CART</button><button class="wa-btn" data-order="${p.id}">WHATSAPP</button>`}</div></div></article>`).join("");
   fragment.append(template.content);
   $("#productGrid").replaceChildren(fragment);
  }
@@ -132,6 +152,7 @@ function renderCart(){
  const entries=Object.entries(cart).filter(([id,q])=>q>0),count=entries.reduce((s,[id,q])=>s+q,0),total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id===+id)?.price||0)*q,0);
  const countBadge=$("#cartCount");countBadge.textContent=count;countBadge.hidden=count===0;$("#cartTotal").textContent=money(total);
  $("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><b>${p.name}</b><small class="cart-item-price">${money(p.price)} each</small><strong class="cart-line-total">${money((p.price||0)*q)}</strong><div class="qty"><button data-qty="${id}" data-change="-1" aria-label="Decrease ${p.name} quantity">−</button><b>${q}</b><button data-qty="${id}" data-change="1" aria-label="Increase ${p.name} quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):'<p class="muted cart-empty-message">Your cart is empty. Add a product to get started.</p>';
+ upgradeProductImages($("#cartItems"));
 }
 function add(id){cart[id]=(cart[id]||0)+1;saveCart();toast("Added to your cart")}
 function panelsOpen(){return $("#cartDrawer")?.classList.contains("open")||$("#mobileMenu")?.classList.contains("open")||[...document.querySelectorAll(".modal")].some(modal=>modal.classList.contains("show"))}
@@ -170,7 +191,8 @@ function showProduct(id){
   return priceDifference||a.name.localeCompare(b.name);
  });
  $("#productModalTitle").textContent=product.name;
- $("#productDetailContent").innerHTML=`<div class="product-detail-layout"><img class="product-detail-image" src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co/700x600/f4f6f9/172033?text=ROBLEH+HITECH'"><div class="product-detail-info"><span class="product-category">${product.category}</span><h3>${product.name}</h3><div class="price-row"><span class="price">${product.price==null?"Contact for price":money(product.price)}</span>${product.old?`<span class="old-price">${money(product.old)}</span>`:""}</div><p class="muted">${escapeHTML(productDescription(product))}</p><div class="product-actions">${product.price==null?`<button class="wa-btn" data-order="${product.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${product.id}">ADD TO CART</button><button class="wa-btn" data-order="${product.id}">WHATSAPP</button>`}</div></div></div><section class="related-products"><div class="related-products-heading"><h3>Similar ${category} products (${related.length})</h3><div class="similar-controls"><button type="button" class="similar-arrow" data-similar-prev aria-label="Scroll similar products left">‹</button><button type="button" class="similar-arrow" data-similar-next aria-label="Scroll similar products right">›</button></div></div><div class="similar-grid">${related.map(item=>`<button class="similar-product" type="button" data-view="${item.id}" aria-label="View ${item.name}"><img src="${item.image}" alt="" onerror="this.src='https://placehold.co/300x240/f4f6f9/172033?text=ROBLEH+HITECH'"><span>${item.name}</span><b>${item.price==null?"Contact for price":money(item.price)}</b></button>`).join("")||`<p class="muted">No other products in this category yet.</p>`}</div></section>`;
+ $("#productDetailContent").innerHTML=`<div class="product-detail-layout"><img class="product-detail-image" src="${product.image}" alt="${product.name}"><div class="product-detail-info"><span class="product-category">${product.category}</span><h3>${product.name}</h3><div class="price-row"><span class="price">${product.price==null?"Contact for price":money(product.price)}</span>${product.old?`<span class="old-price">${money(product.old)}</span>`:""}</div><p class="muted">${escapeHTML(productDescription(product))}</p><div class="product-actions">${product.price==null?`<button class="wa-btn" data-order="${product.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${product.id}">ADD TO CART</button><button class="wa-btn" data-order="${product.id}">WHATSAPP</button>`}</div></div></div><section class="related-products"><div class="related-products-heading"><h3>Similar ${category} products (${related.length})</h3><div class="similar-controls"><button type="button" class="similar-arrow" data-similar-prev aria-label="Scroll similar products left">‹</button><button type="button" class="similar-arrow" data-similar-next aria-label="Scroll similar products right">›</button></div></div><div class="similar-grid">${related.map(item=>`<button class="similar-product" type="button" data-view="${item.id}" aria-label="View ${item.name}"><img src="${item.image}" alt="" loading="lazy" decoding="async"><span>${item.name}</span><b>${item.price==null?"Contact for price":money(item.price)}</b></button>`).join("")||`<p class="muted">No other products in this category yet.</p>`}</div></section>`;
+ upgradeProductImages($("#productDetailContent"));
  const similarGrid=$("#productDetailContent .similar-grid");
  if(similarGrid){
   similarGrid.addEventListener("wheel",event=>{
@@ -221,7 +243,8 @@ function renderNotifications(){
  badge.textContent=unreadCount;
  badge.hidden=unreadCount===0;
  $("#noticeBtn").setAttribute("aria-label",unreadCount?`Notifications, ${unreadCount} unread new arrival${unreadCount===1?"":"s"}`:"Notifications");
- $("#newArrivalList").innerHTML=arrivals.length?arrivals.map(product=>`<button class="arrival-item" type="button" data-view="${product.id}" aria-label="View new arrival: ${product.name}"><img src="${product.image}" alt="" onerror="this.src='https://placehold.co/120x120/f4f6f9/172033?text=NEW'"><span class="arrival-copy"><b>${product.name}</b><small>${product.category} Â· ${product.price==null?"Contact for price":money(product.price)}</small></span></button>`).join(""):'<p class="muted no-arrivals">No new arrivals right now.</p>';
+ $("#newArrivalList").innerHTML=arrivals.length?arrivals.map(product=>`<button class="arrival-item" type="button" data-view="${product.id}" aria-label="View new arrival: ${product.name}"><img src="${product.image}" alt="" loading="lazy" decoding="async"><span class="arrival-copy"><b>${product.name}</b><small>${product.category} Â· ${product.price==null?"Contact for price":money(product.price)}</small></span></button>`).join(""):'<p class="muted no-arrivals">No new arrivals right now.</p>';
+ upgradeProductImages($("#newArrivalList"));
 }
 function openNotifications(){
  const seen=seenNewArrivalIds();
@@ -284,7 +307,7 @@ function renderAccountOrders(){
   const created=new Date(order.createdAt);
   if(Number.isNaN(created.getTime()))date.textContent="Date and time unavailable";
   else{date.dateTime=created.toISOString();date.textContent=created.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"})}
-  (order.items||[]).forEach(item=>{const row=document.createElement("div"),image=document.createElement("img"),name=document.createElement("span"),product=products.find(product=>product.id===+item.id);row.className="account-order-item";image.className="account-order-image";image.src=item.image||product?.image||"https://placehold.co/100x100/f4f6f9/172033?text=Product";image.alt=item.name||product?.name||"Ordered product";name.textContent=`${item.name||product?.name||"Product"} Ã— ${item.quantity}`;row.append(image,name);items.append(row)});
+  (order.items||[]).forEach(item=>{const row=document.createElement("div"),image=document.createElement("img"),name=document.createElement("span"),product=products.find(product=>product.id===+item.id);row.className="account-order-item";image.className="account-order-image";setProductImage(image,item.image||product?.image||"https://placehold.co/100x100/f4f6f9/172033?text=Product");image.alt=item.name||product?.name||"Ordered product";name.textContent=`${item.name||product?.name||"Product"} Ã— ${item.quantity}`;row.append(image,name);items.append(row)});
   status.textContent="Sent for shop confirmation";
   const details=document.createElement("div");details.className="account-order-summary";
   details.innerHTML=`<div><b>Item number</b><strong>${order.itemCount||order.items?.reduce((sum,item)=>sum+item.quantity,0)||0}</strong></div><div><b>Amount</b><strong>${order.total==null?"Please confirm":money(order.total)}</strong></div>`;
@@ -294,11 +317,11 @@ function renderAccountOrders(){
 function openAccountModal(forOrder=false){
  const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
  $("#customerDeliveryArea").value=c.deliveryArea||"";
- $("#accountIntro").textContent=forOrder?"Use your current location before opening WhatsApp.":"Use your current location to save your delivery details.";
+ $("#accountIntro").textContent=forOrder?"Enter the phone number the shop can reach, then type your delivery address or share your current location. WhatsApp will include both so the shop can confirm the address with you.":"Type your delivery address or use your current location, and save a phone number for order confirmation.";
  $("#accountIntro").style.display="block";
- if($("#detectLocationBtn")&&forOrder)$("#detectLocationBtn").textContent="⌖ USE LOCATION & CONTINUE";
- else if($("#detectLocationBtn") )$("#detectLocationBtn").textContent="⌖ USE MY CURRENT LOCATION";
- $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Tap the location button to detect your area and fee.";
+ $("#accountSubmitBtn").textContent=forOrder?"CONTINUE TO WHATSAPP":"SAVE MY DETAILS";
+ if($("#detectLocationBtn"))$("#detectLocationBtn").textContent="⌖ USE MY CURRENT LOCATION";
+ $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Enter your address and delivery area, or use the location button.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFromLocation(true);
  updateDeliveryFeePreview();updateCheckoutGuide();renderAccountOrders();showModal("accountModal");
@@ -318,14 +341,9 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
  const lines=items.map(item=>
   `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`);
  if(clearCartAfter){cart={};saveCart()}
- sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm my order and delivery.`);
+ sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location to confirm: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
 }
 function placeOrder(items,clearCartAfter=false){
- const c=savedCustomer();c.phone=normalizeKenyanPhone(c.phone);
- if(c.name?.trim()&&c.phone&&c.location?.trim()&&c.deliveryArea){
-  saveOrderAndContact(items,c,clearCartAfter);
-  return;
- }
  pendingOrder={items,clearCartAfter};
  openAccountModal(true);
 }
@@ -360,20 +378,47 @@ $("#accountForm").onsubmit=e=>{
   $("#accountStatus").textContent="Please enter your name and Kenyan phone number.";return
  }
  phoneInput.setCustomValidity("");
- detectCurrentLocation();
+ const c=customer();c.phone=normalizeKenyanPhone(c.phone);
+ if(pendingOrder){
+  const order=pendingOrder;pendingOrder=null;closePanels();
+  saveOrderAndContact(order.items,c,order.clearCartAfter);
+  toast("Order details ready — opening WhatsApp");
+  return;
+ }
+ localStorage.setItem("roblehCustomer",JSON.stringify(c));
+ $("#accountStatus").className="small-note account-status account-status-success";
+ $("#accountStatus").textContent="✓ Your phone number and delivery details have been saved.";
+ closePanels();toast("Your delivery details have been saved");
 };
-$("#customerDeliveryArea")?.addEventListener("change",updateDeliveryFeePreview);
-$("#customerLocation")?.addEventListener("input",()=>{updateDeliveryFromLocation(false);const area=$("#customerDeliveryArea")?.value;if(area)$("#locationStatus").textContent=`Delivery area changed automatically: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Unknown"}`});
+$("#customerDeliveryArea")?.addEventListener("change",()=>{
+ updateDeliveryFeePreview();updateCheckoutGuide();
+ const area=$("#customerDeliveryArea").value;
+ if(area)$("#locationStatus").textContent=`Delivery area selected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Shop pickup"}.`;
+});
+$("#customerLocation")?.addEventListener("input",()=>{
+ updateDeliveryFromLocation(false,true);
+ const location=$("#customerLocation").value.trim(),area=$("#customerDeliveryArea")?.value||"";
+ if(!location)$("#locationStatus").textContent="Type your delivery address or tap the button to detect it.";
+ else if(area)$("#locationStatus").textContent=`Delivery area selected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Shop pickup"}.`;
+ else $("#locationStatus").textContent="Address entered. Choose your delivery area below to calculate the fee.";
+ updateCheckoutGuide();
+});
 $("#detectLocationBtn")?.addEventListener("click",detectCurrentLocation);
 function rebuildSlides(){
- slides.splice(0,slides.length,...products.slice(0,6).map(product=>({type:"image",image:product.image,alt:product.name})),...videoAds.map(ad=>({type:"video",video:ad.video,title:ad.title,link:ad.link||""})));
+ const featured=products.slice(0,6);
+ const localImageIndex=featured.findIndex(product=>product.image.startsWith("assets/images/product/"));
+ if(localImageIndex>0)featured.unshift(featured.splice(localImageIndex,1)[0]);
+ slides.splice(0,slides.length,...featured.map(product=>({type:"image",image:product.image,alt:product.name})),...videoAds.map(ad=>({type:"video",video:ad.video,title:ad.title,link:ad.link||""})));
  const track=$("#heroTrack");
- track.replaceChildren(...slides.map(slide=>{
+ track.replaceChildren(...slides.map((slide,index)=>{
   const media=document.createElement(slide.type==="video"?"video":"img");
   media.className="hero-slide";
   if(slide.type==="video"){
-   media.src=slide.video;media.controls=true;media.muted=true;media.loop=true;media.autoplay=true;media.playsInline=true;media.preload="metadata";media.setAttribute("aria-label",slide.title);
-  }else{media.src=slide.image;media.alt=slide.alt;media.loading="eager"}
+   media.dataset.videoSrc=slide.video;media.controls=true;media.muted=true;media.loop=true;media.playsInline=true;media.preload="none";media.setAttribute("aria-label",slide.title);
+  }else{
+   media.alt=slide.alt;media.loading=index===0?"eager":"lazy";media.decoding="async";
+   if(index===0){media.fetchPriority="high";setProductImage(media,slide.image)}else media.dataset.imageSrc=slide.image;
+  }
   return media;
  }));
 }
@@ -437,7 +482,16 @@ function setSlide(index){
  if(!slides.length)return;
  slideIndex=(index+slides.length)%slides.length;
  const items=[...document.querySelectorAll("#heroTrack > *")];
- items.forEach((item,i)=>item.classList.toggle("is-active",i===slideIndex));
+ items.forEach((item,i)=>{
+  const active=i===slideIndex;
+  item.classList.toggle("is-active",active);
+  if(item instanceof HTMLVideoElement){
+   if(active){
+    if(!item.hasAttribute("src")){item.src=item.dataset.videoSrc;item.load()}
+    item.play().catch(()=>{});
+   }else if(item.hasAttribute("src")){item.pause();item.removeAttribute("src");item.load()}
+  }else if(active&&!item.hasAttribute("src"))setProductImage(item,item.dataset.imageSrc);
+ });
  const dots=[...document.querySelectorAll(".dots button")];
  dots.forEach((dot,i)=>dot.classList.toggle("active",i===slideIndex));
 }
@@ -480,21 +534,25 @@ function inferDeliveryArea(location){
   if(lat>=-1.45&&lat<=-1.20&&lng>=36.65&&lng<=37.10)return "nairobi";
   if(lat>=-4.70&&lat<=5.00&&lng>=33.80&&lng<=42.00)return "kenya";
  }
- return "international";
+ return "";
 }
-function updateDeliveryFromLocation(force=false){
+function updateDeliveryFromLocation(force=false,resetUnknown=false){
  const location=$("#customerLocation")?.value||"";
  const areaSelect=$("#customerDeliveryArea");
  if(!areaSelect||!location.trim())return;
  const detected=inferDeliveryArea(location);
- if(force||!areaSelect.value||detected!=="international"||areaSelect.value==="international"){
+ if(detected&&(force||!areaSelect.value||detected!=="international"||areaSelect.value==="international")){
   areaSelect.value=detected;
+ }else if(resetUnknown){
+  areaSelect.value="";
  }
  updateDeliveryFeePreview();
 }
 async function detectCurrentLocation(){
- if(!navigator.geolocation){$("#locationStatus").textContent="Location detection is not supported by this device.";return}
+ const locationButton=$("#detectLocationBtn");
+ if(!navigator.geolocation){$("#locationStatus").textContent="Location detection is not supported by this device or browser.";if(locationButton)locationButton.textContent="⌖ LOCATION UNAVAILABLE";return}
  $("#locationStatus").textContent="Detecting your location…";
+ if(locationButton)locationButton.textContent="⌖ DETECTING LOCATION…";
  navigator.geolocation.getCurrentPosition(async position=>{
   const coords={lat:position.coords.latitude,lng:position.coords.longitude};
   let location=`${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)}`;
@@ -520,7 +578,16 @@ async function detectCurrentLocation(){
   }catch(error){console.warn("Address lookup unavailable; using coordinates.",error)}
   setDetectedLocation(location,area,coords);
  },error=>{
-  $("#locationStatus").textContent=error.code===1?"Location permission denied. Enter your location manually.":"Could not detect location. Enter it manually.";
+  if(error.code===1){
+   $("#locationStatus").textContent="Allow location access for this website in your browser settings, then try again.";
+   if(locationButton)locationButton.textContent="⌖ ALLOW LOCATION & TRY AGAIN";
+  }else if(error.code===2){
+   $("#locationStatus").textContent="Turn on your device location services, then tap the button to try again.";
+   if(locationButton)locationButton.textContent="⌖ TURN ON LOCATION & TRY AGAIN";
+  }else{
+   $("#locationStatus").textContent="Location request timed out. Check that device location is on, then try again.";
+   if(locationButton)locationButton.textContent="⌖ TRY LOCATION AGAIN";
+  }
  },{enableHighAccuracy:true,timeout:12000,maximumAge:300000});
 }
 function updateGoogleMapOrigins(coords=null){
@@ -544,6 +611,7 @@ $("#customerDeliveryArea")?.addEventListener("change",updateCheckoutGuide);
 function setDetectedLocation(location,area,coords=null){
  $("#customerLocation").value=location;
  $("#customerDeliveryArea").value=area;
+ $("#detectLocationBtn").textContent=pendingOrder?"⌖ USE LOCATION & CONTINUE":"⌖ USE MY CURRENT LOCATION";
  $("#locationStatus").textContent=`Location detected: ${area==="nairobi"?"Within Nairobi":area==="kenya"?"Outside Nairobi, Kenya":area==="international"?"Outside Kenya":"Delivery area unknown"}`;
  if(coords)window.roblehUserLocation=coords;
  updateDeliveryFeePreview();
@@ -555,7 +623,10 @@ function setDetectedLocation(location,area,coords=null){
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
  $("#accountStatus").className="small-note account-status account-status-success";
  $("#accountStatus").textContent=`✓ Location saved. Delivery fee: ${money(calculateDeliveryFee(area,pendingOrder?.items))}.`;
- if(pendingOrder){const order=pendingOrder;pendingOrder=null;closePanels();saveOrderAndContact(order.items,c,order.clearCartAfter);toast("Location saved — opening WhatsApp")}
+ if(pendingOrder){
+  $("#accountStatus").textContent=c.name&&phone?"Location detected. Confirm your phone number and address, then continue to WhatsApp.":"Location detected. Enter your name and Kenyan phone number, then continue to WhatsApp.";
+  $("#detectLocationBtn").textContent="⌖ UPDATE MY CURRENT LOCATION";
+ }
  else{toast("Your location has been saved");closePanels()}
 }
 

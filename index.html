@@ -7,8 +7,6 @@
   <meta name="description" content="ROBLEH HITECH COMPANY - Electronic accessories shop in Luthuli Complex, Nairobi. Countrywide delivery in Kenya.">
   <title>ROBLEH HITECH COMPANY | Electronic Accessories</title>
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/images/logo/roblehlogo.jpg" as="image">
   <link rel="manifest" href="manifest.webmanifest">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: http:; media-src 'self' https:; connect-src 'self' https://nominatim.openstreetmap.org; frame-src https://www.google.com https://maps.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
@@ -86,20 +84,22 @@
 
   <div class="modal account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
     <div class="modal-head"><div><span class="eyebrow">WELCOME</span><h2 id="accountTitle">My Account</h2></div><button class="close-btn" data-close aria-label="Close account">×</button></div>
-    <p class="muted account-intro" id="accountIntro">Enter your details to save your shopping information on this device.</p>
+    <p class="muted account-intro" id="accountIntro">Enter a phone number where the shop can reach you, then share your current location. The shop will confirm your delivery details on WhatsApp.</p>
     <div class="checkout-guide" id="checkoutGuide" aria-label="Checkout steps">
       <div class="checkout-step active" data-guide-step="details"><span>1</span><b>Your details</b></div>
-      <div class="checkout-step" data-guide-step="location"><span>2</span><b>Use location</b></div>
+      <div class="checkout-step" data-guide-step="location"><span>2</span><b>Delivery location</b></div>
       <div class="checkout-step" data-guide-step="whatsapp"><span>3</span><b>Continue to WhatsApp</b></div>
     </div>
     <form id="accountForm" class="form-stack">
       <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
-      <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. It will be sent in +254 format.</small></label>
-      <label>Delivery location<input id="customerLocation" required readonly autocomplete="street-address" placeholder="Use your current location"></label>
-      <button type="button" class="primary-btn full detect-location-btn" id="detectLocationBtn">TAP ⌖ USE MY CURRENT LOCATION &amp; CONTINUE</button>
-      <small class="location-status" id="locationStatus" role="status">Tap the button to detect your location and delivery fee.</small>
-      <select id="customerDeliveryArea" hidden aria-hidden="true"><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nairobi">Within Nairobi</option><option value="kenya">Outside Nairobi within Kenya</option><option value="international">Outside Kenya / International</option></select>
+      <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. The shop will use it to confirm your order and delivery location.</small></label>
+      <label>Delivery location<input id="customerLocation" required autocomplete="street-address" placeholder="Type your address or use current location" aria-describedby="locationHelp"></label>
+      <small id="locationHelp">Type your delivery address, or use the button to detect it automatically.</small>
+      <button type="button" class="primary-btn full detect-location-btn" id="detectLocationBtn">⌖ USE MY CURRENT LOCATION</button>
+      <small class="location-status" id="locationStatus" role="status">Type your delivery address or tap the button to detect it.</small>
+      <label for="customerDeliveryArea">Delivery area<select id="customerDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nairobi">Within Nairobi</option><option value="kenya">Outside Nairobi within Kenya</option><option value="international">Outside Kenya / International</option></select></label>
       <small class="delivery-fee-preview" id="deliveryFeePreview">Delivery fee: Detect location</small>
+      <button type="submit" class="primary-btn full" id="accountSubmitBtn">SAVE MY DETAILS</button>
       </form>
     <p class="small-note account-status" id="accountStatus" style="display:block;visibility:visible;opacity:1">Your details and order requests stay in this browser.</p>
     <section class="account-orders" aria-labelledby="accountOrdersTitle"><h3 id="accountOrdersTitle">Your order history</h3><div id="accountOrders"><p class="muted">No orders yet.</p></div></section>
