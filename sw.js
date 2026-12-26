@@ -1,4 +1,4 @@
-const CACHE_NAME = "robleh-hitech-v9";
+const CACHE_NAME = "robleh-hitech-v11";
 const MAX_CACHED_ASSETS = 220;
 const CORE_ASSETS = [
   "./",

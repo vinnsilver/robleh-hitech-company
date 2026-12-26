@@ -24,6 +24,34 @@ OPTION B - VS CODE
 2. Install the "Live Server" extension if it is not installed.
 3. Right-click index.html and choose "Open with Live Server".
 
+OPTION C - M-PESA SANDBOX (Node.js 18 or newer)
+1. Copy .env.example to a file named .env. Keep .env private and out of source control.
+2. Add fresh Daraja sandbox consumer key, consumer secret and passkey values to .env.
+   Use the sandbox shortcode (174379 by default), not the live Paybill, while in sandbox mode.
+3. Set MPESA_CALLBACK_URL to a public HTTPS URL that forwards POST requests to
+   /api/payments/callback on this Node server. Set MPESA_CALLBACK_TOKEN to a private,
+   random value of at least 32 characters.
+4. Run `node server.js` from this folder and open http://localhost:3000.
+5. Complete a test order: WhatsApp opens with the prepared message and the site
+   automatically sends the STK Push. Send the WhatsApp draft and enter the PIN on the
+   phone when the M-PESA prompt arrives. The sandbox may require a Daraja test phone number.
+
+For live payments, use approved production Daraja credentials, set MPESA_ENV=production,
+and set MPESA_SHORTCODE=7437129 in the private .env file, as confirmed for this checkout.
+Sandbox requests use Safaricom's sandbox shortcode. Live
+deployment requires HTTPS, a publicly reachable callback, secure server hosting, and
+operational testing. Payment state is held temporarily by the single Node process, so
+use a persistent payment store and appropriate business monitoring before relying on
+this small-server integration for live accounting.
+
+IMPORTANT PAYMENT SECURITY
+- The site never asks for or stores a customer's M-PESA PIN. Safaricom sends the PIN
+  prompt to the customer's phone after the user selects the payment request.
+- WhatsApp opens a draft; the customer must tap Send in WhatsApp before returning to pay.
+- Keep all Daraja keys, passkeys and callback tokens only in .env on the server. Never
+  place them in assets/app.js, HTML, browser storage, screenshots, or source control.
+- If a key/passkey has been shared or exposed, revoke/rotate it in Daraja before use.
+
 IMPORTANT - SET YOUR WHATSAPP NUMBER
 1. Open assets/app.js in VS Code.
 2. At the top, find: const WHATSAPP_NUMBER = "254700000000";
@@ -63,5 +91,5 @@ ADD A VIDEO AD TO THE SLIDER
 NOTES
 - This is a working front-end storefront. It does not yet have a secure server/database or a private admin dashboard.
 - Customer details, cart and order-request history are saved only in that browser/device; there is no server account or cross-device syncing.
-- Orders are sent to WhatsApp for confirmation; this website does not automatically collect M-PESA payments.
+- Orders open a prepared WhatsApp message, followed by an optional M-PESA STK Push when the secure Node server is configured.
 - Replace sample product details and WhatsApp number before publishing.

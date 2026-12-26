@@ -12,5 +12,6 @@ site.png
 # Environment and secret files
 .env
 .env.*
+!.env.example
 *.pem
 *.key

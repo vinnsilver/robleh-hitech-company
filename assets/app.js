@@ -88,7 +88,7 @@ async function loadProductCatalog(){
 //  ,{id:43,name:"USB-C Fast Charging Cable",category:"Cables",price:null,old:0,tag:"CHARGING CABLE",image:"assets/images/product/shopping (2).webp"}
 //  ,{id:44,name:"head phone",category:"HEADPHONES",price:null,old:0,tag:"HEADPHONES",image:"assets/images/product/assets/images/product/1 (19).jpg"}
 // ];
-let activeCategory="All", searchTerm="", slideIndex=0, slideAnimationTimer, lastSlideEffect="", pendingOrder=null, cart=JSON.parse(localStorage.getItem("roblehCart")||"{}");
+let activeCategory="All", searchTerm="", slideIndex=0, slideAnimationTimer, lastSlideEffect="", pendingOrder=null, currentPaymentOrder=null, paymentPollingTimer=null, cart=JSON.parse(localStorage.getItem("roblehCart")||"{}");
 const $=s=>document.querySelector(s), money=n=>"KSh "+Number(n).toLocaleString("en-KE");
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove("show"),2400)}
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
@@ -294,7 +294,46 @@ function updateDeliveryFeePreview(){
  if(preview)preview.textContent=area?`Delivery fee: ${money(calculateDeliveryFee(area,pendingOrder?.items))}`:"Delivery fee: Choose delivery area";
 }
 function savedCustomer(){try{return JSON.parse(localStorage.getItem("roblehCustomer")||"{}")}catch{return {}}}
-function sendWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(url,"_blank","noopener");}
+function sendWhatsApp(message){const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;window.open(url,"_blank","noopener");return url;}
+function openPaymentModal(order,whatsappUrl){
+ currentPaymentOrder=order;
+ $("#paymentAmount").textContent=order.amount==null?"Confirm the final price with the shop first":money(order.amount);
+ $("#paymentPhone").textContent=order.phone;
+ $("#paymentWhatsAppLink").href=whatsappUrl;
+ $("#paymentStatus").className="small-note account-status";
+ $("#paymentStatus").textContent=order.payable?"Sending the M-PESA prompt automatically. Check your phone; enter your PIN only on the M-PESA prompt.":"Some item prices need confirmation, or this order is outside Kenya. The shop will confirm the amount on WhatsApp before payment.";
+ showModal("paymentModal");
+ if(order.payable)void startMpesaPayment();
+}
+async function startMpesaPayment(){
+ if(!currentPaymentOrder?.payable)return;
+ const status=$("#paymentStatus");
+ status.textContent="Contacting M-PESA securely. Keep your phone nearby; do not enter your PIN on this website.";
+ try{
+  const response=await fetch("/api/payments/stk-push",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:currentPaymentOrder.items,phone:currentPaymentOrder.phone,deliveryArea:currentPaymentOrder.deliveryArea})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"Could not start the M-PESA request.");
+  status.textContent=`M-PESA request sent for ${money(result.amount)}. Check ${currentPaymentOrder.phone} and enter your PIN on the M-PESA prompt on your phone.`;
+  clearInterval(paymentPollingTimer);
+  const startedAt=Date.now();
+  paymentPollingTimer=setInterval(async()=>{
+   if(Date.now()-startedAt>120000){clearInterval(paymentPollingTimer);return}
+   try{
+    const check=await fetch(`/api/payments/${encodeURIComponent(result.checkoutRequestId)}`);
+    if(!check.ok)return;
+    const state=await check.json();
+    if(state.status==="completed"){
+     clearInterval(paymentPollingTimer);status.className="small-note account-status account-status-success";
+      status.textContent="Payment confirmed by M-PESA. Keep the confirmation message for your records.";
+    }else if(state.status==="failed"||state.status==="cancelled"){
+      clearInterval(paymentPollingTimer);status.textContent=state.message||"Payment was not completed. Contact the shop if you still want to pay.";
+    }
+   }catch(error){console.warn("M-PESA status check failed.",error)}
+  },3000);
+ }catch(error){
+  status.textContent=error.message||"Could not contact the payment service. Please contact the shop on WhatsApp.";
+ }
+}
 function renderAccountOrders(){
  let orders=[];
  try{orders=JSON.parse(localStorage.getItem("roblehOrders")||"[]");if(!Array.isArray(orders))orders=[]}catch{}
@@ -341,7 +380,8 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
  const lines=items.map(item=>
   `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`);
  if(clearCartAfter){cart={};saveCart()}
- sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location to confirm: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
+ const whatsappUrl=sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location to confirm: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
+ openPaymentModal({phone:c.phone,deliveryArea:c.deliveryArea,items:items.map(item=>({id:item.id,quantity:item.quantity})),amount:total,payable:total!=null&&total>0&&c.deliveryArea!=="international"},whatsappUrl);
 }
 function placeOrder(items,clearCartAfter=false){
  pendingOrder={items,clearCartAfter};
@@ -380,7 +420,7 @@ $("#accountForm").onsubmit=e=>{
  phoneInput.setCustomValidity("");
  const c=customer();c.phone=normalizeKenyanPhone(c.phone);
  if(pendingOrder){
-  const order=pendingOrder;pendingOrder=null;closePanels();
+  const order=pendingOrder;pendingOrder=null;closePanels(true);
   saveOrderAndContact(order.items,c,order.clearCartAfter);
   toast("Order details ready — opening WhatsApp");
   return;
