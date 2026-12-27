@@ -1,0 +1,13 @@
+{
+  "name": "robleh-hitech-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ROBLEH HITECH storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

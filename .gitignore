@@ -8,10 +8,3 @@ ringlight-test.png
 site-fixed-verification.png
 site-fixed.png
 site.png
-
-# Environment and secret files
-.env
-.env.*
-!.env.example
-*.pem
-*.key
