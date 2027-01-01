@@ -150,7 +150,10 @@ function renderCategories(){
 }
 function renderCart(){
  const entries=Object.entries(cart).filter(([id,q])=>q>0),count=entries.reduce((s,[id,q])=>s+q,0),total=entries.reduce((s,[id,q])=>s+(products.find(p=>p.id===+id)?.price||0)*q,0);
- const countBadge=$("#cartCount");countBadge.textContent=count;countBadge.hidden=count===0;$("#cartTotal").textContent=money(total);
+ const countBadge=$("#cartCount");countBadge.textContent=count;countBadge.hidden=count===0;
+ const deliveryArea=$("#cartDeliveryArea")?.value||"",items=entries.map(([id,q])=>{const product=products.find(item=>item.id===+id);return product?{id:product.id,name:product.name,quantity:q,price:product.price,image:product.image}:null}).filter(Boolean);
+ const deliveryFee=deliveryArea&&items.length?calculateDeliveryFee(deliveryArea,items):null;
+ $("#cartSubtotal").textContent=money(total);$("#cartDeliveryFee").textContent=deliveryFee==null?"Choose area":money(deliveryFee);$("#cartTotal").textContent=money(total+(deliveryFee||0));
  $("#cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return `<div class="cart-line"><img src="${p.image}" alt=""><div><b>${p.name}</b><small class="cart-item-price">${money(p.price)} each</small><strong class="cart-line-total">${money((p.price||0)*q)}</strong><div class="qty"><button data-qty="${id}" data-change="-1" aria-label="Decrease ${p.name} quantity">−</button><b>${q}</b><button data-qty="${id}" data-change="1" aria-label="Increase ${p.name} quantity">+</button></div></div><button class="remove" data-remove="${id}">Remove</button></div>`}).join(""):'<p class="muted cart-empty-message">Your cart is empty. Add a product to get started.</p>';
  upgradeProductImages($("#cartItems"));
 }
@@ -262,7 +265,7 @@ function normalizeKenyanPhone(value){
  else if(digits.length===9&&/^[17]/.test(digits))digits=`254${digits}`;
  return /^254[17]\d{8}$/.test(digits)?`+${digits}`:"";
 }
-function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim(),deliveryArea:$("#customerDeliveryArea")?.value||""}}
+function customer(){return {name:$("#customerName").value.trim(),phone:$("#customerPhone").value.trim(),location:$("#customerLocation").value.trim(),street:$("#customerStreet").value.trim(),deliveryArea:$("#customerDeliveryArea")?.value||""}}
 const DELIVERY_AREA_FEES={
  pickup:{low:0,medium:0,high:0},
  nairobi:{low:150,medium:300,high:450},
@@ -315,13 +318,13 @@ function renderAccountOrders(){
  }));
 }
 function openAccountModal(forOrder=false){
- const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";
+ const c=savedCustomer();$("#customerName").value=c.name||"";$("#customerPhone").value=c.phone||"";$("#customerLocation").value=c.location||"";$("#customerStreet").value=c.street||"";
  $("#customerDeliveryArea").value=c.deliveryArea||"";
- $("#accountIntro").textContent=forOrder?"Enter the phone number the shop can reach, then type your delivery address or share your current location. WhatsApp will include both so the shop can confirm the address with you.":"Type your delivery address or use your current location, and save a phone number for order confirmation.";
+ $("#accountIntro").textContent=forOrder?"Enter your phone number, town or area, and street-level address. WhatsApp will include these details so the shop can confirm delivery with you.":"Save your phone number and delivery address for future orders.";
  $("#accountIntro").style.display="block";
  $("#accountSubmitBtn").textContent=forOrder?"CONTINUE TO WHATSAPP":"SAVE MY DETAILS";
  if($("#detectLocationBtn"))$("#detectLocationBtn").textContent="⌖ USE MY CURRENT LOCATION";
- $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Enter your address and delivery area, or use the location button.";
+ $("#accountStatus").textContent=c.name&&c.phone&&c.location&&c.street&&c.deliveryArea?`Details currently saved. Delivery fee: ${money(calculateDeliveryFee(c.deliveryArea,pendingOrder?.items))}.`:"Enter your town/area, street address and delivery area, or use the location button.";
  $("#accountStatus").className="small-note account-status";
  updateDeliveryFromLocation(true);
  updateDeliveryFeePreview();updateCheckoutGuide();renderAccountOrders();showModal("accountModal");
@@ -329,8 +332,10 @@ function openAccountModal(forOrder=false){
 function saveOrderAndContact(items,c,clearCartAfter=false){
  c={...c,phone:normalizeKenyanPhone(c.phone)};
  if(!c.phone){toast("Enter a valid Kenyan mobile number before ordering");openAccountModal(true);return}
- if(!c.location?.trim()||!c.deliveryArea){toast("Add your delivery location and delivery area");openAccountModal(true);return}
+ if(!c.location?.trim()||!c.street?.trim()||!c.deliveryArea){toast("Add your town/area, street address and delivery area");openAccountModal(true);return}
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
+ $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerLocation").value=c.location;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;
+ renderCart();
  const itemsTotal=items.some(item=>item.price==null)?null:items.reduce((sum,item)=>sum+item.price*item.quantity,0);
  const deliveryFee=calculateDeliveryFee(c.deliveryArea,items);
  const total=itemsTotal==null?null:itemsTotal+deliveryFee;
@@ -341,22 +346,38 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
  const lines=items.map(item=>
   `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`);
  if(clearCartAfter){cart={};saveCart()}
- sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery location to confirm: ${c.location}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
+ sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nTown / area: ${c.location}\nStreet / building / landmark: ${c.street}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
 }
 function placeOrder(items,clearCartAfter=false){
  pendingOrder={items,clearCartAfter};
  openAccountModal(true);
 }
 function orderOne(id){const p=products.find(x=>x.id===id);if(!p)return;placeOrder([{id:p.id,name:p.name,quantity:1,price:p.price,image:p.image}])}
-function checkout(){
- const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){toast("Your cart is empty");return}
- const items=entries.map(([id,q])=>{const p=products.find(x=>x.id===+id);return {id:p.id,name:p.name,quantity:q,price:p.price,image:p.image}});
- placeOrder(items,true);
-}
 $("#productGrid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-order]"),v=e.target.closest("[data-view]");if(a)add(+a.dataset.add);if(o)orderOne(+o.dataset.order);if(v)showProduct(+v.dataset.view)});
 $("#productModal").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-order]"),v=e.target.closest("[data-view]");if(a)add(+a.dataset.add);if(o)orderOne(+o.dataset.order);if(v)showProduct(+v.dataset.view)});
 $("#noticeModal").addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v)showProduct(+v.dataset.view)});
 $("#cartItems").addEventListener("click",e=>{const q=e.target.closest("[data-qty]"),r=e.target.closest("[data-remove]");if(q){const id=q.dataset.qty;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.change);if(!cart[id])delete cart[id];saveCart()}if(r){delete cart[r.dataset.remove];saveCart()}});
+$("#cartDeliveryArea")?.addEventListener("change",renderCart);
+$("#cartCustomerLocation")?.addEventListener("input",e=>{
+ const detected=inferDeliveryArea(e.currentTarget.value);
+ if(detected&&!$("#cartDeliveryArea").value)$("#cartDeliveryArea").value=detected;
+ renderCart();
+});
+$("#cartCheckoutForm")?.addEventListener("submit",e=>{
+ e.preventDefault();
+ const entries=Object.entries(cart).filter(([id,quantity])=>quantity>0);
+ if(!entries.length){toast("Your cart is empty");return}
+ const phoneInput=$("#cartCustomerPhone"),normalizedPhone=normalizeKenyanPhone(phoneInput.value);
+ if(!normalizedPhone){phoneInput.setCustomValidity("Enter a valid Kenyan mobile number.");phoneInput.reportValidity();return}
+ phoneInput.setCustomValidity("");
+ const items=entries.map(([id,quantity])=>{const product=products.find(item=>item.id===+id);return product?{id:product.id,name:product.name,quantity,price:product.price,image:product.image}:null}).filter(Boolean);
+ if(!items.length){toast("Your cart has no available products");return}
+ const c={name:$("#cartCustomerName").value.trim(),phone:normalizedPhone,location:$("#cartCustomerLocation").value.trim(),street:$("#cartCustomerStreet").value.trim(),deliveryArea:$("#cartDeliveryArea").value};
+ closePanels();
+ saveOrderAndContact(items,c,true);
+ toast("Order request saved — opening WhatsApp");
+});
+$("#cartCustomerPhone")?.addEventListener("input",e=>e.currentTarget.setCustomValidity(""));
 $("#categoryList").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderCategories();renderProducts();$("#shop").scrollIntoView({behavior:"smooth"});});
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();searchTerm=$("#searchInput").value.trim().toLowerCase();renderProducts();$("#shop").scrollIntoView({behavior:"smooth"})});
 let searchRenderTimer;
@@ -366,7 +387,7 @@ $("#searchInput")?.addEventListener("input",e=>{
 });
 $("#sortSelect").addEventListener("change",renderProducts);
 $("#cartBtn").onclick=openCart;$("#overlay").onclick=closePanels;document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closePanels);
-$("#continueBtn").onclick=closePanels;$("#checkoutBtn").onclick=checkout;
+$("#continueBtn").onclick=closePanels;
 $("#accountBtn").onclick=()=>openAccountModal(false);
 $("#footerAccount").onclick=e=>{e.preventDefault();$("#accountBtn").click()};
 $("#customerPhone").addEventListener("input",e=>e.currentTarget.setCustomValidity(""));
@@ -386,6 +407,7 @@ $("#accountForm").onsubmit=e=>{
   return;
  }
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
+ $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerLocation").value=c.location;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;renderCart();
  $("#accountStatus").className="small-note account-status account-status-success";
  $("#accountStatus").textContent="✓ Your phone number and delivery details have been saved.";
  closePanels();toast("Your delivery details have been saved");
@@ -509,6 +531,12 @@ $("#menuClose")?.addEventListener("click",()=>closePanels());
 $("#prevSlide")?.addEventListener("click",()=>{setSlide(slideIndex-1);scheduleNextSlide()});
 $("#nextSlide")?.addEventListener("click",()=>{setSlide(slideIndex+1);scheduleNextSlide()});
 const year=$("#year");if(year)year.textContent=new Date().getFullYear();
+const savedCartCustomer=savedCustomer();
+$("#cartCustomerName").value=savedCartCustomer.name||"";
+$("#cartCustomerPhone").value=savedCartCustomer.phone||"";
+$("#cartCustomerLocation").value=savedCartCustomer.location||"";
+$("#cartCustomerStreet").value=savedCartCustomer.street||"";
+$("#cartDeliveryArea").value=savedCartCustomer.deliveryArea||"";
 loadProductCatalog();
 $("#productModal")?.addEventListener("click",e=>{
  const prev=e.target.closest("[data-similar-prev]"),next=e.target.closest("[data-similar-next]");
@@ -600,13 +628,13 @@ function updateCheckoutGuide(){
  const steps=[...document.querySelectorAll(".checkout-step")];
  if(!steps.length)return;
  const details=Boolean($("#customerName")?.value.trim()&&normalizeKenyanPhone($("#customerPhone")?.value));
- const location=Boolean($("#customerLocation")?.value.trim()&&$("#customerDeliveryArea")?.value);
+ const location=Boolean($("#customerLocation")?.value.trim()&&$("#customerStreet")?.value.trim()&&$("#customerDeliveryArea")?.value);
  steps.forEach(step=>step.classList.remove("active","complete"));
  if(location){steps[0].classList.add("complete");steps[1].classList.add("complete");steps[2].classList.add("active")}
  else if(details){steps[0].classList.add("complete");steps[1].classList.add("active")}
  else{steps[0].classList.add("active")}
 }
-["#customerName","#customerPhone","#customerLocation","#customerDeliveryArea"].forEach(selector=>$(selector)?.addEventListener("input",updateCheckoutGuide));
+ ["#customerName","#customerPhone","#customerLocation","#customerStreet","#customerDeliveryArea"].forEach(selector=>$(selector)?.addEventListener("input",updateCheckoutGuide));
 $("#customerDeliveryArea")?.addEventListener("change",updateCheckoutGuide);
 function setDetectedLocation(location,area,coords=null){
  $("#customerLocation").value=location;

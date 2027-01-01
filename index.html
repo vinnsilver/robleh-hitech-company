@@ -93,8 +93,9 @@
     <form id="accountForm" class="form-stack">
       <label>Full name<input id="customerName" required autocomplete="name" placeholder="Your full name"></label>
       <label>Phone number<input id="customerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678 or +254 712 345 678" aria-describedby="phoneHelp"><small id="phoneHelp">Use a Kenyan mobile number. The shop will use it to confirm your order and delivery location.</small></label>
-      <label>Delivery location<input id="customerLocation" required autocomplete="street-address" placeholder="Type your address or use current location" aria-describedby="locationHelp"></label>
-      <small id="locationHelp">Type your delivery address, or use the button to detect it automatically.</small>
+      <label>Town / area<input id="customerLocation" required autocomplete="address-level2" placeholder="Town, estate or area" aria-describedby="locationHelp"></label>
+      <label>Street / building / landmark<input id="customerStreet" required autocomplete="street-address" placeholder="Street, building, estate or nearby landmark"></label>
+      <small id="locationHelp">Enter your town or area and a street, building, estate or nearby landmark.</small>
       <button type="button" class="primary-btn full detect-location-btn" id="detectLocationBtn">⌖ USE MY CURRENT LOCATION</button>
       <small class="location-status" id="locationStatus" role="status">Type your delivery address or tap the button to detect it.</small>
       <label for="customerDeliveryArea">Delivery area<select id="customerDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nairobi">Within Nairobi</option><option value="kenya">Outside Nairobi within Kenya</option><option value="international">Outside Kenya / International</option></select></label>
@@ -102,7 +103,7 @@
       <button type="submit" class="primary-btn full" id="accountSubmitBtn">SAVE MY DETAILS</button>
       </form>
     <p class="small-note account-status" id="accountStatus" style="display:block;visibility:visible;opacity:1">Your details and order requests stay in this browser.</p>
-    <section class="account-orders" aria-labelledby="accountOrdersTitle"><h3 id="accountOrdersTitle">Your order history</h3><div id="accountOrders"><p class="muted">No orders yet.</p></div></section>
+    <section class="account-orders" aria-labelledby="accountOrdersTitle"><h3 id="accountOrdersTitle">Your submitted orders</h3><p class="small-note">Only orders submitted for WhatsApp confirmation appear here. Cart items are not added to your account.</p><div id="accountOrders"><p class="muted">No submitted orders yet.</p></div></section>
   </div>
 
   <div class="modal small-modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
@@ -149,7 +150,20 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
     <div class="drawer-head"><h2>Your Cart</h2><button class="close-btn" data-close aria-label="Close shopping cart">×</button></div>
     <div class="cart-items" id="cartItems"></div>
-    <div class="cart-bottom"><div class="total-row"><span>Total</span><b id="cartTotal">KSh 0</b></div><button class="primary-btn full" id="checkoutBtn">CHECKOUT ON WHATSAPP</button><button class="outline-btn full" id="continueBtn">CONTINUE SHOPPING</button></div>
+    <div class="cart-bottom">
+      <div class="cart-cost-row"><span>Items subtotal</span><b id="cartSubtotal">KSh 0</b></div>
+      <div class="cart-cost-row"><span>Estimated delivery fee</span><b id="cartDeliveryFee">Choose area</b></div>
+      <div class="total-row"><span>Total</span><b id="cartTotal">KSh 0</b></div>
+      <form id="cartCheckoutForm" class="cart-checkout-form">
+        <label>Full name<input id="cartCustomerName" required autocomplete="name" placeholder="Your full name"></label>
+        <label>Phone number<input id="cartCustomerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678"></label>
+        <label>Town / area<input id="cartCustomerLocation" required autocomplete="address-level2" placeholder="Town, estate or area"></label>
+        <label>Street / building / landmark<input id="cartCustomerStreet" required autocomplete="street-address" placeholder="Street, building, estate or landmark"></label>
+        <label>Delivery area<select id="cartDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nairobi">Within Nairobi</option><option value="kenya">Outside Nairobi within Kenya</option><option value="international">Outside Kenya / International</option></select></label>
+        <button class="primary-btn full" type="submit">CONTINUE TO WHATSAPP</button>
+      </form>
+      <button class="outline-btn full" id="continueBtn">CONTINUE SHOPPING</button>
+    </div>
   </aside>
 </main>
 
