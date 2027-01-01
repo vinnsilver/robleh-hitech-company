@@ -99,11 +99,11 @@ function productImageSource(image){
 }
 function productImageAttributes(image){
  const source=String(image||""),optimized=productImageSource(source);
- return optimized===source?"":`data-fallback="${escapeHTML(source)}" onerror="this.onerror=null;this.src=this.dataset.fallback"`;
+ return optimized===source?"":`data-fallback="${escapeHTML(source)}"`;
 }
 function setProductImage(element,image){
- const source=String(image||""),optimized=productImageSource(source);
- if(optimized!==source)element.onerror=()=>{element.onerror=null;element.src=source};
+ const source=String(image||""),optimized=productImageSource(source),fallback=element.dataset.fallback||source;
+ if(optimized!==fallback)element.addEventListener("error",()=>{element.src=fallback},{once:true});
  element.src=optimized;
 }
 function upgradeProductImages(container){
@@ -140,6 +140,7 @@ function renderProductCards(list){
   template.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><button class="product-photo-btn" data-view="${p.id}" type="button" aria-label="View ${escapeHTML(p.name)} details"><img src="${escapeHTML(productImageSource(p.image))}" ${productImageAttributes(p.image)} alt="${escapeHTML(p.name)}" loading="lazy" decoding="async" width="300" height="300"></button></div><div class="product-info"><span class="product-category">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><p class="product-description">${escapeHTML(productDescription(p))}</p><div class="price-row"><span class="price">${p.price==null?"Contact for price":money(p.price)}</span>${p.old?`<span class="old-price">${money(p.old)}</span>`:""}</div><div class="product-actions">${p.price==null?`<button class="wa-btn" data-order="${p.id}">ASK PRICE ON WHATSAPP</button>`:`<button class="add-btn" data-add="${p.id}">ADD TO CART</button><button class="wa-btn" data-order="${p.id}">WHATSAPP</button>`}</div></div></article>`).join("");
   fragment.append(template.content);
   $("#productGrid").replaceChildren(fragment);
+  upgradeProductImages($("#productGrid"));
  }
 function renderCategories(){
  const names=["All","Speakers","Headphones","Phones","Charger","Cables","Smartwatches","Earbuds","Adapters","Memory","Ringlight & Selfie Ringlight","Protecters & Cases","Gadgets"];
