@@ -6,6 +6,7 @@ const NEW_PRODUCTS_KEY="roblehNewProductNotifications";
 const SEEN_NEW_PRODUCTS_KEY="roblehSeenNewProductNotifications";
 const DELETED_PRODUCTS_KEY="roblehDeletedProducts";
 const VIDEO_ADS_KEY="roblehVideoAds";
+const APP_ASSET_BASE=new URL(".",document.currentScript.src);
 
 // Products are loaded from assets/products.json. Saved edits are stored in this browser.
 let products = [];
@@ -14,7 +15,7 @@ let videoAds=[];
 
 async function loadProductCatalog(){
   try{
-    const response=await fetch("assets/products.json");
+    const response=await fetch(new URL("products.json",APP_ASSET_BASE));
     if(!response.ok)throw new Error("Could not load products.json");
     const published=normalizeCatalog(await response.json())||[];
     const saved=savedCatalog();
@@ -130,8 +131,10 @@ function renderProducts(){
  });
  const sort=$("#sortSelect").value;
  if(sort==="low")list.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity));if(sort==="high")list.sort((a,b)=>(b.price??-Infinity)-(a.price??-Infinity));if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
- $("#resultLabel").textContent=searchTerm?`${list.length} result(s) for "${searchTerm}"`:"Explore our latest electronic accessories";
- $("#emptyState").hidden=list.length!==0;
+  $("#resultLabel").textContent=searchTerm?`${list.length} result(s) for "${searchTerm}"`:"Explore our latest electronic accessories";
+  const emptyState=$("#emptyState");
+  emptyState.textContent=products.length?"No products match your search.":"Products could not be loaded. Check your connection, then refresh the page.";
+  emptyState.hidden=list.length!==0;
  renderProductCards(list);
 }
 function renderProductCards(list){
