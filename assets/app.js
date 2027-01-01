@@ -332,9 +332,9 @@ function openAccountModal(forOrder=false){
 function saveOrderAndContact(items,c,clearCartAfter=false){
  c={...c,phone:normalizeKenyanPhone(c.phone)};
  if(!c.phone){toast("Enter a valid Kenyan mobile number before ordering");openAccountModal(true);return}
- if(!c.location?.trim()||!c.street?.trim()||!c.deliveryArea){toast("Add your town/area, street address and delivery area");openAccountModal(true);return}
+ if(!c.street?.trim()||!c.deliveryArea){toast("Add your street address and delivery area");openAccountModal(true);return}
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
- $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerLocation").value=c.location;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;
+ $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;
  renderCart();
  const itemsTotal=items.some(item=>item.price==null)?null:items.reduce((sum,item)=>sum+item.price*item.quantity,0);
  const deliveryFee=calculateDeliveryFee(c.deliveryArea,items);
@@ -346,7 +346,8 @@ function saveOrderAndContact(items,c,clearCartAfter=false){
  const lines=items.map(item=>
   `- ${item.name} x ${item.quantity} - ${item.price==null?"Please confirm current price":money(item.price*item.quantity)}`);
  if(clearCartAfter){cart={};saveCart()}
- sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nTown / area: ${c.location}\nStreet / building / landmark: ${c.street}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
+ const deliveryAddress=[c.location,c.street].filter(Boolean).join(", ");
+ sendWhatsApp(`Hello ROBLEH HITECH COMPANY, I would like to place an order.\n\nCustomer name: ${c.name}\nPhone number: ${c.phone}\nDelivery address: ${deliveryAddress}\nDelivery area: ${c.deliveryArea}\n\nITEMS (${itemCount})\n${lines.join("\n")}\n\nItems subtotal: ${itemsTotal==null?"Please confirm price(s)":money(itemsTotal)}\nDelivery fee: ${money(deliveryFee)}\nTOTAL AMOUNT: ${total==null?"Please confirm price(s) and delivery":money(total)}\n\nPlease confirm that this is the correct delivery location and that delivery is available there. Call or WhatsApp me at ${c.phone} if you need directions or clarification. Please confirm my order and the final delivery fee.`);
 }
 function placeOrder(items,clearCartAfter=false){
  pendingOrder={items,clearCartAfter};
@@ -358,11 +359,6 @@ $("#productModal").addEventListener("click",e=>{const a=e.target.closest("[data-
 $("#noticeModal").addEventListener("click",e=>{const v=e.target.closest("[data-view]");if(v)showProduct(+v.dataset.view)});
 $("#cartItems").addEventListener("click",e=>{const q=e.target.closest("[data-qty]"),r=e.target.closest("[data-remove]");if(q){const id=q.dataset.qty;cart[id]=Math.max(0,(cart[id]||0)+ +q.dataset.change);if(!cart[id])delete cart[id];saveCart()}if(r){delete cart[r.dataset.remove];saveCart()}});
 $("#cartDeliveryArea")?.addEventListener("change",renderCart);
-$("#cartCustomerLocation")?.addEventListener("input",e=>{
- const detected=inferDeliveryArea(e.currentTarget.value);
- if(detected&&!$("#cartDeliveryArea").value)$("#cartDeliveryArea").value=detected;
- renderCart();
-});
 $("#cartCheckoutForm")?.addEventListener("submit",e=>{
  e.preventDefault();
  const entries=Object.entries(cart).filter(([id,quantity])=>quantity>0);
@@ -372,7 +368,8 @@ $("#cartCheckoutForm")?.addEventListener("submit",e=>{
  phoneInput.setCustomValidity("");
  const items=entries.map(([id,quantity])=>{const product=products.find(item=>item.id===+id);return product?{id:product.id,name:product.name,quantity,price:product.price,image:product.image}:null}).filter(Boolean);
  if(!items.length){toast("Your cart has no available products");return}
- const c={name:$("#cartCustomerName").value.trim(),phone:normalizedPhone,location:$("#cartCustomerLocation").value.trim(),street:$("#cartCustomerStreet").value.trim(),deliveryArea:$("#cartDeliveryArea").value};
+ const previousCustomer=savedCustomer();
+ const c={...previousCustomer,name:$("#cartCustomerName").value.trim(),phone:normalizedPhone,street:$("#cartCustomerStreet").value.trim(),deliveryArea:$("#cartDeliveryArea").value};
  closePanels();
  saveOrderAndContact(items,c,true);
  toast("Order request saved — opening WhatsApp");
@@ -407,7 +404,7 @@ $("#accountForm").onsubmit=e=>{
   return;
  }
  localStorage.setItem("roblehCustomer",JSON.stringify(c));
- $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerLocation").value=c.location;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;renderCart();
+ $("#cartCustomerName").value=c.name;$("#cartCustomerPhone").value=c.phone;$("#cartCustomerStreet").value=c.street;$("#cartDeliveryArea").value=c.deliveryArea;renderCart();
  $("#accountStatus").className="small-note account-status account-status-success";
  $("#accountStatus").textContent="✓ Your phone number and delivery details have been saved.";
  closePanels();toast("Your delivery details have been saved");
@@ -534,7 +531,6 @@ const year=$("#year");if(year)year.textContent=new Date().getFullYear();
 const savedCartCustomer=savedCustomer();
 $("#cartCustomerName").value=savedCartCustomer.name||"";
 $("#cartCustomerPhone").value=savedCartCustomer.phone||"";
-$("#cartCustomerLocation").value=savedCartCustomer.location||"";
 $("#cartCustomerStreet").value=savedCartCustomer.street||"";
 $("#cartDeliveryArea").value=savedCartCustomer.deliveryArea||"";
 loadProductCatalog();

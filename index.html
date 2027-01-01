@@ -154,11 +154,11 @@
       <div class="cart-cost-row"><span>Items subtotal</span><b id="cartSubtotal">KSh 0</b></div>
       <div class="cart-cost-row"><span>Estimated delivery fee</span><b id="cartDeliveryFee">Choose area</b></div>
       <div class="total-row"><span>Total</span><b id="cartTotal">KSh 0</b></div>
+      <div class="cart-section-heading"><h3>Delivery details</h3><span>Required to send your order</span></div>
       <form id="cartCheckoutForm" class="cart-checkout-form">
         <label>Full name<input id="cartCustomerName" required autocomplete="name" placeholder="Your full name"></label>
         <label>Phone number<input id="cartCustomerPhone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="0712 345 678"></label>
-        <label>Town / area<input id="cartCustomerLocation" required autocomplete="address-level2" placeholder="Town, estate or area"></label>
-        <label>Street / building / landmark<input id="cartCustomerStreet" required autocomplete="street-address" placeholder="Street, building, estate or landmark"></label>
+        <label class="cart-address-field">Street / building / landmark<input id="cartCustomerStreet" required autocomplete="street-address" placeholder="Street, building, estate or landmark"></label>
         <label>Delivery area<select id="cartDeliveryArea" required><option value="">Choose delivery area</option><option value="pickup">Shop pickup - no fee</option><option value="nairobi">Within Nairobi</option><option value="kenya">Outside Nairobi within Kenya</option><option value="international">Outside Kenya / International</option></select></label>
         <button class="primary-btn full" type="submit">CONTINUE TO WHATSAPP</button>
       </form>
